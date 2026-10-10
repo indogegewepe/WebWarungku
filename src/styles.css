@@ -604,6 +604,7 @@ a {
 .faq-accordion .mantine-Accordion-item {
   border-color: var(--line);
   background: #fffdfa;
+  margin-top: 20px;
 }
 
 .faq-accordion .mantine-Accordion-control {
