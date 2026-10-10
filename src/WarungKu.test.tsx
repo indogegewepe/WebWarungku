@@ -41,12 +41,12 @@ describe('WarungKu pages', () => {
     ).toBeVisible();
   });
 
-  it('documents all eight current feature groups as available', () => {
+  it('documents current and planned feature groups with their correct status', () => {
     renderPage('/fitur');
     const featureCards = screen.getAllByRole('article');
 
-    expect(featureCards).toHaveLength(8);
-    for (const card of featureCards) {
+    expect(featureCards).toHaveLength(10);
+    for (const card of featureCards.slice(0, 8)) {
       expect(within(card).getByText('Tersedia')).toBeVisible();
     }
     for (const feature of [
@@ -61,7 +61,15 @@ describe('WarungKu pages', () => {
     ]) {
       expect(screen.getByRole('heading', { level: 2, name: feature })).toBeVisible();
     }
-    expect(document.body.textContent).not.toMatch(/sedang dikembangkan|dalam pengembangan/i);
+    for (const feature of [/^Pre-order$/i, /^Open Bill$/i]) {
+      const heading = screen.getByRole('heading', { level: 2, name: feature });
+      const card = heading.closest('article');
+
+      expect(card).not.toBeNull();
+      expect(within(card as HTMLElement).getByText('Dalam pengembangan')).toBeVisible();
+      expect(within(card as HTMLElement).getByText('Kemampuan yang direncanakan')).toBeVisible();
+    }
+    expect(screen.getAllByRole('img', { name: /^Tampilan /i })).toHaveLength(8);
   });
 
   it('shows current capabilities and download status without inventing a paid tier', () => {

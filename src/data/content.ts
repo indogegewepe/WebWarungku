@@ -36,6 +36,7 @@ export interface Feature {
   name: string;
   status: FeatureStatus;
   vg?: string;
+  image?: string;
   problem: string;
   steps: string[];
 }
@@ -64,9 +65,9 @@ export const siteConfig: SiteConfig = {
   playStoreUrl: '',
   premiumPrice: 99000,
   premiumPriceFinal: false,
-  contactEmail: '',
-  siteUrl: '',
-  developerName: '',
+  contactEmail: 'bagasuwaidha007@gmail.com',
+  siteUrl: 'https://warungku.bagasuwaidha.my.id/',
+  developerName: 'Bagas Uwaidha',
 };
 
 export function formatRupiah(value: number): string {
@@ -243,6 +244,7 @@ export const features: Feature[] = [
     name: 'Dashboard penjualan',
     status: 'tersedia',
     vg: 'dashboard',
+    image: '/asset/Dashboard.webp',
     problem:
       'Ringkasan penjualan dan keuangan membantu pemilik warung memeriksa aktivitas usaha tanpa membuka setiap catatan satu per satu.',
     steps: [
@@ -258,6 +260,7 @@ export const features: Feature[] = [
     name: 'Penjualan / Kasir',
     status: 'tersedia',
     vg: 'receipt',
+    image: '/asset/Kasir.webp',
     problem:
       'Penjualan yang dicatat saat transaksi berlangsung lebih mudah diperiksa kembali. Harga fleksibel membantu kasir menyesuaikan harga jual dengan transaksi yang sedang dilayani.',
     steps: [
@@ -273,6 +276,7 @@ export const features: Feature[] = [
     name: 'Pengeluaran',
     status: 'tersedia',
     vg: 'expense',
+    image: '/asset/Pengeluaran.webp',
     problem:
       'Pembelian bahan dan biaya operasional perlu dicatat agar pengeluaran usaha dapat ditelusuri melalui riwayatnya.',
     steps: [
@@ -287,6 +291,7 @@ export const features: Feature[] = [
     icon: 'i-menu',
     name: 'Kelola daftar menu warung',
     status: 'tersedia',
+    image: '/asset/Daftar%20Menu.webp',
     problem:
       'Daftar menu atau produk yang tertata menjadi referensi saat melayani penjualan dan membantu kasir memilih menu yang benar.',
     steps: [
@@ -302,6 +307,7 @@ export const features: Feature[] = [
     name: 'Buku piutang pelanggan dan utang modal',
     status: 'tersedia',
     vg: 'debt',
+    image: '/asset/Hutang.webp',
     problem:
       'Piutang pelanggan adalah tagihan warung kepada pelanggan. Utang modal pada aplikasi adalah kewajiban kepada pemasok dari pembelian bahan secara kredit. Catatan yang terpisah membantu pemilik usaha memahami keduanya.',
     steps: [
@@ -317,6 +323,7 @@ export const features: Feature[] = [
     name: 'Laporan dan rekap keuangan',
     status: 'tersedia',
     vg: 'chart',
+    image: '/asset/Laporan.webp',
     problem:
       'Laporan membantu pemilik warung meninjau penjualan dan pencatatan keuangan berdasarkan periode, lalu menyimpan rekap untuk pengarsipan atau analisis.',
     steps: [
@@ -332,6 +339,7 @@ export const features: Feature[] = [
     name: 'Riwayat transaksi',
     status: 'tersedia',
     vg: 'receipt',
+    image: '/asset/History.webp',
     problem:
       'Catatan yang sudah tersimpan perlu mudah ditemukan saat pemilik warung ingin memeriksa aktivitas usaha atau membagikan informasi penjualan kepada pelanggan.',
     steps: [
@@ -346,6 +354,7 @@ export const features: Feature[] = [
     icon: 'i-refresh',
     name: 'Pengaturan',
     status: 'tersedia',
+    image: '/asset/Setting.webp',
     problem:
       'Pengaturan membantu Anda membuat salinan data, memulihkan catatan usaha, dan mengatur informasi Wi-Fi yang ingin ditampilkan pada struk pelanggan.',
     steps: [
@@ -353,6 +362,34 @@ export const features: Feature[] = [
       'Gunakan Restore untuk mengganti data saat ini dengan isi file cadangan setelah konfirmasi.',
       'Isi nama jaringan Wi-Fi (SSID) dan kata sandi yang ingin dibagikan pada struk.',
       'Atur Tampilkan WiFi di Struk sesuai kebutuhan warung.',
+    ],
+  },
+  {
+    id: 'f-pre-order',
+    icon: 'i-receipt',
+    name: 'Pre-order',
+    status: 'kembang',
+    problem:
+      'Pesanan yang dibuat sebelum waktu pengambilan mudah terlewat atau bercampur dengan transaksi langsung. Fitur Pre-order direncanakan untuk membantu warung mencatat detail pesanan, jadwal pengambilan, status pembayaran, dan progres penyelesaian dalam satu alur.',
+    steps: [
+      'Catat identitas pelanggan dan menu yang dipesan lebih awal.',
+      'Tentukan jadwal pengambilan atau penyelesaian pesanan.',
+      'Pantau status pembayaran dan progres penyiapan pesanan.',
+      'Selesaikan Pre-order tanpa mencampurkannya dengan antrean transaksi langsung.',
+    ],
+  },
+  {
+    id: 'f-open-bill',
+    icon: 'i-wallet',
+    name: 'Open Bill',
+    status: 'kembang',
+    problem:
+      'Pelanggan terkadang menambah pesanan sebelum membayar, sehingga pencatatan terpisah berisiko membuat item atau total tagihan terlewat. Fitur Open Bill direncanakan untuk menyimpan tagihan sementara, menambahkan pesanan secara bertahap, dan menyelesaikan pembayaran dalam satu transaksi.',
+    steps: [
+      'Buka tagihan sementara untuk pelanggan atau meja yang sedang dilayani.',
+      'Tambahkan menu ke tagihan selama pesanan masih berlangsung.',
+      'Periksa seluruh item dan total tagihan sebelum pembayaran.',
+      'Tutup Open Bill setelah transaksi dibayar dan disimpan.',
     ],
   },
 ];
@@ -483,7 +520,7 @@ export const guides: Guide[] = [
 export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
   privacy: {
     title: 'Kebijakan Privasi.',
-    description: 'Terakhir diperbarui: [tanggal — diisi saat publikasi].',
+    description: 'Terakhir diperbarui: 10 Oktober 2026.',
     notice:
       'Catatan pengembang: dokumen ini adalah draf yang perlu ditinjau dan dilengkapi, terutama bagian bertanda kurung siku, sebelum situs dipublikasikan. Jangan menyatakan kepatuhan hukum apa pun sebelum diverifikasi.',
     sections: [

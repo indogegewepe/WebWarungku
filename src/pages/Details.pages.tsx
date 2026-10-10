@@ -10,6 +10,7 @@ import {
   Divider,
   Grid,
   Group,
+  Image,
   List,
   Stack,
   Table,
@@ -127,7 +128,9 @@ export function FeaturesPage() {
                       )}
                       <Box>
                         <Text fw={700} size="sm" mb={8}>
-                          Cara penggunaan
+                          {feature.status === 'kembang'
+                            ? 'Kemampuan yang direncanakan'
+                            : 'Cara penggunaan'}
                         </Text>
                         <List type="ordered" spacing="xs" className={classes.steps}>
                           {feature.steps.map((step) => (
@@ -141,11 +144,22 @@ export function FeaturesPage() {
                     </Stack>
                   </Grid.Col>
                   <Grid.Col span={{ base: 12, md: 5 }}>
-                    <MediaPlaceholder
-                      label={`Pratinjau ${feature.name.toLowerCase()}`}
-                      description="Screenshot asli aplikasi dapat ditambahkan di sini."
-                      height={320}
-                    />
+                    {feature.image ? (
+                      <Box className={classes.featureMedia}>
+                        <Image
+                          src={feature.image}
+                          alt={`Tampilan ${feature.name}`}
+                          className={classes.featureImage}
+                          loading="lazy"
+                        />
+                      </Box>
+                    ) : (
+                      <MediaPlaceholder
+                        label={`Pratinjau ${feature.name}`}
+                        description="Fitur ini masih dalam pengembangan. Dukung terus pengembangan WarungKu agar fitur ini dapat segera tersedia."
+                        height={320}
+                      />
+                    )}
                   </Grid.Col>
                 </Grid>
               </Card>
@@ -432,16 +446,6 @@ function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               title={document.title}
               description={document.description}
             />
-            <Alert
-              mt="xl"
-              color="warung"
-              variant="light"
-              title="Catatan pengembang"
-              icon={<Icon name="i-info" size={20} />}
-              radius="md"
-            >
-              {document.notice.replace(/^Catatan pengembang:\s*/, '')}
-            </Alert>
           </div>
         </Container>
       </section>
