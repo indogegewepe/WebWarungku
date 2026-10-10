@@ -1,0 +1,529 @@
+import {
+  Accordion,
+  Alert,
+  Anchor,
+  Badge,
+  Box,
+  Button,
+  Card,
+  Container,
+  Divider,
+  Grid,
+  Group,
+  List,
+  Stack,
+  Table,
+  Text,
+  ThemeIcon,
+  Title,
+} from '@mantine/core';
+import {
+  DownloadButton,
+  FaqAccordion,
+  Icon,
+  MediaPlaceholder,
+  PricingCards,
+  SectionHeading,
+  StatusBadge,
+} from '../components/WarungUI';
+import {
+  appDefinition,
+  coreFeatureSummary,
+  dashboardMetrics,
+  features,
+  guides,
+  legalContent,
+  siteConfig,
+} from '../data/content';
+import classes from './Details.module.css';
+
+export function FeaturesPage() {
+  const scrollToFeature = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+
+  return (
+    <>
+      <section className="page-intro">
+        <Container size="lg">
+          <SectionHeading
+            page
+            eyebrow="Fitur WarungKu"
+            title="Semua yang WarungKu tawarkan."
+            description={appDefinition}
+          />
+          <Group gap="xs" component="nav" aria-label="Lompat ke fitur" mt="xl">
+            {features.map((feature) => (
+              <Button
+                key={feature.id}
+                size="xs"
+                variant="outline"
+                radius="xl"
+                className={classes.featureLink}
+                onClick={() => scrollToFeature(feature.id)}
+              >
+                {feature.name}
+              </Button>
+            ))}
+          </Group>
+        </Container>
+      </section>
+
+      <section className="section" style={{ paddingTop: 24 }}>
+        <Container size="lg">
+          <Stack gap="xl">
+            {features.map((feature, index) => (
+              <Card
+                key={feature.id}
+                component="article"
+                id={feature.id}
+                withBorder
+                radius="lg"
+                className={classes.featureCard}
+              >
+                <Grid gap={{ base: 'xl', md: 48 }} align="center">
+                  <Grid.Col span={{ base: 12, md: 7 }}>
+                    <Stack gap="lg">
+                      <Group justify="space-between" align="center">
+                        <Group gap="sm">
+                          <ThemeIcon variant="light" size={40} radius="md">
+                            <Icon name={feature.icon} size={22} />
+                          </ThemeIcon>
+                          <Text className={classes.featureNumber}>
+                            {String(index + 1).padStart(2, '0')}
+                          </Text>
+                        </Group>
+                        <StatusBadge status={feature.status} />
+                      </Group>
+                      <Title order={2} className={classes.featureTitle}>
+                        {feature.name}
+                      </Title>
+                      <Box>
+                        <Text fw={700} size="sm" mb={8}>
+                          Masalah yang diselesaikan
+                        </Text>
+                        <Text c="dimmed" lh={1.8}>
+                          {feature.problem}
+                        </Text>
+                      </Box>
+                      {feature.id === 'f-dashboard' && (
+                        <Box component="section" aria-label="Arti informasi Dashboard">
+                          <Text fw={700} size="sm" mb="md">
+                            Arti informasi Dashboard
+                          </Text>
+                          <Stack component="dl" gap="md" m={0}>
+                            {dashboardMetrics.map((metric) => (
+                              <Box key={metric.label}>
+                                <Text component="dt" fw={600} size="sm">
+                                  {metric.label}
+                                </Text>
+                                <Text component="dd" c="dimmed" size="sm" lh={1.8} m={0}>
+                                  {metric.description}
+                                </Text>
+                              </Box>
+                            ))}
+                          </Stack>
+                        </Box>
+                      )}
+                      <Box>
+                        <Text fw={700} size="sm" mb={8}>
+                          Cara penggunaan
+                        </Text>
+                        <List type="ordered" spacing="xs" className={classes.steps}>
+                          {feature.steps.map((step) => (
+                            <List.Item key={step}>{step}</List.Item>
+                          ))}
+                        </List>
+                      </Box>
+                      <Group mt="xs">
+                        <DownloadButton label="Unduh WarungKu" variant="outline" size="sm" />
+                      </Group>
+                    </Stack>
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, md: 5 }}>
+                    <MediaPlaceholder
+                      label={`Pratinjau ${feature.name.toLowerCase()}`}
+                      description="Screenshot asli aplikasi dapat ditambahkan di sini."
+                      height={320}
+                    />
+                  </Grid.Col>
+                </Grid>
+              </Card>
+            ))}
+          </Stack>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+function ComparisonValue({ text, available }: { text: string; available?: boolean }) {
+  return (
+    <Group gap={8} wrap="nowrap" align="flex-start">
+      {available !== undefined && (
+        <Box c={available ? 'green.8' : 'dimmed'} mt={2} className={classes.comparisonIcon}>
+          <Icon name={available ? 'i-check' : 'i-x'} size={17} />
+        </Box>
+      )}
+      <Text size="sm" lh={1.65}>
+        {text}
+      </Text>
+    </Group>
+  );
+}
+
+export function PricingPage() {
+  const comparisonRows = [
+    {
+      label: 'Fitur inti',
+      status: <ComparisonValue text={coreFeatureSummary} available />,
+    },
+    {
+      label: 'Penggunaan utama offline',
+      status: (
+        <ComparisonValue
+          text="Data tersimpan lokal di perangkat; pencatatan berjalan offline."
+          available
+        />
+      ),
+    },
+    {
+      label: 'Pembuatan akun',
+      status: (
+        <ComparisonValue text="Tidak perlu membuat akun untuk mencatat operasional warung." />
+      ),
+    },
+    {
+      label: 'Backup & restore melalui file JSON',
+      status: (
+        <ComparisonValue
+          text="Tersedia melalui Pengaturan. Restore mengganti data saat ini dengan isi cadangan setelah konfirmasi."
+          available
+        />
+      ),
+    },
+    {
+      label: 'Ekspor laporan ke Excel',
+      status: <ComparisonValue text="Harian, mingguan, bulanan, dan tahunan." available />,
+    },
+    {
+      label: 'Tampilkan Wi-Fi di struk',
+      status: (
+        <ComparisonValue
+          text="Nama jaringan (SSID) dan kata sandi dapat ditampilkan sesuai Pengaturan."
+          available
+        />
+      ),
+    },
+    {
+      label: 'Tautan unduhan resmi Google Play',
+      status: (
+        <ComparisonValue
+          text={
+            siteConfig.playStoreUrl
+              ? 'Tautan unduhan resmi tersedia.'
+              : 'Tautan unduhan resmi belum tersedia pada situs ini.'
+          }
+          available={Boolean(siteConfig.playStoreUrl)}
+        />
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <section className="page-intro">
+        <Container size="lg">
+          <SectionHeading
+            page
+            eyebrow="Ketersediaan aplikasi"
+            title="Ketersediaan aplikasi dan harga."
+            description="Kenali kemampuan aplikasi dan ketersediaan tautan unduhan resminya."
+          />
+        </Container>
+      </section>
+      <section className="section" style={{ paddingTop: 24 }}>
+        <Container size="lg">
+          <PricingCards onPricingPage />
+          <Box mt={64}>
+            <Title order={2} size="h3" mb="lg">
+              Kemampuan Warungku saat ini.
+            </Title>
+            <Card withBorder radius="lg" p={0}>
+              <Table.ScrollContainer minWidth={560}>
+                <Table verticalSpacing="lg" horizontalSpacing="lg" className={classes.comparison}>
+                  <Table.Thead>
+                    <Table.Tr>
+                      <Table.Th scope="col">Kemampuan</Table.Th>
+                      <Table.Th scope="col">Status saat ini</Table.Th>
+                    </Table.Tr>
+                  </Table.Thead>
+                  <Table.Tbody>
+                    {comparisonRows.map((row) => (
+                      <Table.Tr key={row.label}>
+                        <Table.Th scope="row">
+                          <Text size="sm" fw={600} lh={1.65}>
+                            {row.label}
+                          </Text>
+                        </Table.Th>
+                        <Table.Td>{row.status}</Table.Td>
+                      </Table.Tr>
+                    ))}
+                  </Table.Tbody>
+                </Table>
+              </Table.ScrollContainer>
+            </Card>
+            <Text size="xs" c="dimmed" lh={1.8} mt="md">
+              Informasi harga resmi belum tersedia pada situs ini.
+            </Text>
+          </Box>
+          <Box className={classes.readingWidth} mt={72}>
+            <SectionHeading
+              eyebrow="FAQ"
+              title="Pertanyaan tentang penggunaan aplikasi."
+              centered
+            />
+            <FaqAccordion />
+          </Box>
+          <Group justify="center" mt={48}>
+            <DownloadButton label="Lihat unduhan aplikasi" />
+          </Group>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+export function GuidesPage() {
+  return (
+    <>
+      <section className="page-intro">
+        <Container size="lg">
+          <SectionHeading
+            page
+            eyebrow="Panduan & FAQ"
+            title="Panduan penggunaan WarungKu."
+            description="Pelajari dashboard, kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, dan pengaturan data."
+          />
+        </Container>
+      </section>
+      <section className="section" style={{ paddingTop: 24 }}>
+        <Container size="lg">
+          <div className={classes.readingWidth}>
+            <Group gap="md" mb="sm">
+              <ThemeIcon size={42} radius="md" variant="light">
+                <Icon name="i-book" size={24} />
+              </ThemeIcon>
+              <Title order={2} size="h3">
+                Panduan penggunaan
+              </Title>
+            </Group>
+            <Text c="dimmed" size="sm" mb="xl">
+              Ketuk untuk membuka langkah-langkahnya. Mulai sedikit demi sedikit, sesuai kebutuhan
+              warung Anda.
+            </Text>
+            <Accordion
+              variant="separated"
+              radius="md"
+              transitionDuration={0}
+              defaultValue={guides.length > 0 ? 'guide-0' : undefined}
+              classNames={{ item: classes.guideItem, control: classes.guideControl }}
+            >
+              {guides.map((guide, index) => (
+                <Accordion.Item key={guide.title} value={`guide-${index}`}>
+                  <Accordion.Control>
+                    <Group gap="sm" wrap="nowrap" justify="space-between" pr="xs">
+                      <Group gap="sm" wrap="nowrap">
+                        <Text size="xs" c="dimmed" className={classes.guideNumber}>
+                          {String(index + 1).padStart(2, '0')}
+                        </Text>
+                        <Text fw={600} size="sm">
+                          {guide.title}
+                        </Text>
+                      </Group>
+                      <Badge color="green" variant="light" size="xs" className={classes.guideBadge}>
+                        Tersedia
+                      </Badge>
+                    </Group>
+                  </Accordion.Control>
+                  <Accordion.Panel>
+                    <List type="ordered" spacing="sm" className={classes.steps} mt="xs" mb="md">
+                      {guide.steps.map((step) => (
+                        <List.Item key={step}>{step}</List.Item>
+                      ))}
+                    </List>
+                    {guide.note && (
+                      <Alert
+                        color="warung"
+                        variant="light"
+                        radius="md"
+                        icon={<Icon name="i-info" />}
+                      >
+                        {guide.note}
+                      </Alert>
+                    )}
+                  </Accordion.Panel>
+                </Accordion.Item>
+              ))}
+            </Accordion>
+
+            <Box mt={64}>
+              <Divider mb="xl" />
+              <SectionHeading eyebrow="FAQ" title="Pertanyaan yang sering diajukan." />
+              <FaqAccordion />
+            </Box>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+function LegalText({ text }: { text: string }) {
+  const googlePolicy = 'Kebijakan Privasi Google (https://policies.google.com/privacy)';
+  const googlePolicyIndex = text.indexOf(googlePolicy);
+
+  if (googlePolicyIndex !== -1) {
+    return (
+      <>
+        {text.slice(0, googlePolicyIndex)}
+        <Anchor
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          inherit
+        >
+          Kebijakan Privasi Google
+        </Anchor>
+        {text.slice(googlePolicyIndex + googlePolicy.length)}
+      </>
+    );
+  }
+
+  const contactEmail = siteConfig.contactEmail.trim();
+  const emailIndex = contactEmail ? text.indexOf(contactEmail) : -1;
+
+  if (emailIndex !== -1) {
+    return (
+      <>
+        {text.slice(0, emailIndex)}
+        <Anchor href={`mailto:${contactEmail}`} inherit>
+          {contactEmail}
+        </Anchor>
+        {text.slice(emailIndex + contactEmail.length)}
+      </>
+    );
+  }
+
+  return text;
+}
+
+function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
+  const document = legalContent[type];
+
+  return (
+    <>
+      <section className="page-intro">
+        <Container size="lg">
+          <div className={classes.readingWidth}>
+            <SectionHeading
+              page
+              eyebrow="Legal"
+              title={document.title}
+              description={document.description}
+            />
+            <Alert
+              mt="xl"
+              color="warung"
+              variant="light"
+              title="Catatan pengembang"
+              icon={<Icon name="i-info" size={20} />}
+              radius="md"
+            >
+              {document.notice.replace(/^Catatan pengembang:\s*/, '')}
+            </Alert>
+          </div>
+        </Container>
+      </section>
+      <section className="section" style={{ paddingTop: 24 }}>
+        <Container size="lg">
+          <Stack gap={36} className={classes.readingWidth}>
+            {document.sections.map((section) => (
+              <Box key={section.title} component="section">
+                <Title order={2} size="h3" mb="md">
+                  {section.title}
+                </Title>
+                <Stack gap="sm">
+                  {section.paragraphs.slice(0, section.items ? 1 : undefined).map((paragraph) => (
+                    <Text key={paragraph} c="dimmed" lh={1.9} className={classes.legalText}>
+                      <LegalText text={paragraph} />
+                    </Text>
+                  ))}
+                  {section.items && (
+                    <List spacing="sm" className={classes.steps}>
+                      {section.items.map((item) => (
+                        <List.Item key={item}>{item}</List.Item>
+                      ))}
+                    </List>
+                  )}
+                  {section.items &&
+                    section.paragraphs.slice(1).map((paragraph) => (
+                      <Text key={paragraph} c="dimmed" lh={1.9} className={classes.legalText}>
+                        <LegalText text={paragraph} />
+                      </Text>
+                    ))}
+                </Stack>
+              </Box>
+            ))}
+            <Divider />
+            <Group justify="space-between" gap="md">
+              <Anchor href="#/beranda" size="sm">
+                Kembali ke beranda
+              </Anchor>
+              <Anchor href={type === 'privacy' ? '#/syarat' : '#/privasi'} size="sm">
+                {type === 'privacy' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi'}
+              </Anchor>
+            </Group>
+          </Stack>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+export function PrivacyPage() {
+  return <LegalPage type="privacy" />;
+}
+
+export function TermsPage() {
+  return <LegalPage type="terms" />;
+}
+
+export function NotFoundPage() {
+  return (
+    <section className={classes.notFound}>
+      <Container size="sm">
+        <Stack align="center" gap="xl" ta="center">
+          <Text className={classes.notFoundNumber} aria-hidden="true">
+            404
+          </Text>
+          <SectionHeading
+            page
+            centered
+            eyebrow="Halaman tidak ditemukan"
+            title="Sepertinya salah jalan."
+            description="Halaman yang Anda cari tidak ditemukan. Mari kembali ke beranda WarungKu."
+          />
+          <Button
+            component="a"
+            href="#/beranda"
+            size="md"
+            leftSection={<Icon name="i-arrow" size={18} />}
+          >
+            Kembali ke beranda
+          </Button>
+        </Stack>
+      </Container>
+    </section>
+  );
+}
