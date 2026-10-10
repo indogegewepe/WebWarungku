@@ -99,7 +99,7 @@ export function HomePage() {
                   leftSection={<Icon name="i-store" size={15} />}
                   className="hero-badge"
                 >
-                  Teman usaha kecil Anda
+                  Teman usaha Anda
                 </Badge>
                 <Box>
                   <Text className="hero-tagline">Warung lebih tertata. Usaha lebih terpantau.</Text>
