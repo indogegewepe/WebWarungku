@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
-function renderPage(path = '/beranda') {
-  window.history.replaceState({}, '', `/#${path}`);
+function renderPage(path = '/') {
+  window.history.replaceState({}, '', path || '/');
   return render(<App />);
 }
 
@@ -33,12 +33,43 @@ describe('WarungKu pages', () => {
     expect(screen.getByRole('navigation', { name: 'Navigasi utama' })).toBeInTheDocument();
   });
 
-  it('renders the homepage when the hash is empty', () => {
+  it('renders the homepage at the root URL', () => {
     renderPage('');
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Kelola warung jadi lebih mudah.' })
     ).toBeVisible();
+  });
+
+  it('sets unique indexable metadata and a canonical URL for public pages', async () => {
+    renderPage('/fitur');
+
+    await waitFor(() => {
+      expect(document.title).toBe('Fitur Aplikasi Kasir WarungKu');
+    });
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      'content',
+      expect.stringMatching(/kasir.*pengeluaran.*laporan Excel/i)
+    );
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large'
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://warungku.bagasuwaidha.my.id/fitur'
+    );
+  });
+
+  it('prevents unknown application routes from being indexed', async () => {
+    renderPage('/halaman-tidak-ada');
+
+    await waitFor(() => {
+      expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex, nofollow'
+      );
+    });
   });
 
   it('documents current and planned feature groups with their correct status', () => {

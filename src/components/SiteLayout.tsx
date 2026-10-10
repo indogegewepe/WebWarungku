@@ -17,6 +17,7 @@ import {
 } from '@mantine/core';
 import { useDisclosure, useHotkeys } from '@mantine/hooks';
 import { appDefinition, siteConfig } from '../data/content';
+import { Seo } from './Seo';
 import { DownloadButton } from './WarungUI';
 
 const navigation = [
@@ -25,21 +26,11 @@ const navigation = [
   { path: '/harga', label: 'Ketersediaan' },
   { path: '/panduan', label: 'FAQ & Panduan' },
 ];
-const pageTitles: Record<string, string> = {
-  '/': 'Warung lebih tertata, usaha lebih terpantau',
-  '/beranda': 'Warung lebih tertata, usaha lebih terpantau',
-  '/fitur': 'Fitur',
-  '/harga': 'Ketersediaan',
-  '/panduan': 'FAQ & Panduan',
-  '/privasi': 'Kebijakan Privasi',
-  '/syarat': 'Syarat dan Ketentuan',
-};
-
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <Anchor
       component={NavLink}
-      to="/beranda"
+      to="/"
       className={`brand${footer ? ' footer-brand' : ''}`}
       underline="never"
       aria-label="WarungKu — kembali ke beranda"
@@ -152,7 +143,6 @@ export function SiteLayout() {
   useHotkeys([['Escape', close]]);
   useEffect(() => {
     close();
-    document.title = `WarungKu — ${pageTitles[pathname] || 'Halaman tidak ditemukan'}`;
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname, close]);
@@ -170,6 +160,7 @@ export function SiteLayout() {
   ));
   return (
     <AppShell header={{ height: 78 }} padding={0} transitionDuration={0}>
+      <Seo />
       <a
         className="skip-link"
         href="#main"

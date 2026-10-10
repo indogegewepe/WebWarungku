@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   Accordion,
   Alert,
@@ -481,10 +482,10 @@ function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
             ))}
             <Divider />
             <Group justify="space-between" gap="md">
-              <Anchor href="#/beranda" size="sm">
+              <Anchor component={Link} to="/" size="sm">
                 Kembali ke beranda
               </Anchor>
-              <Anchor href={type === 'privacy' ? '#/syarat' : '#/privasi'} size="sm">
+              <Anchor component={Link} to={type === 'privacy' ? '/syarat' : '/privasi'} size="sm">
                 {type === 'privacy' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi'}
               </Anchor>
             </Group>
@@ -518,12 +519,7 @@ export function NotFoundPage() {
             title="Sepertinya salah jalan."
             description="Halaman yang Anda cari tidak ditemukan. Mari kembali ke beranda WarungKu."
           />
-          <Button
-            component="a"
-            href="#/beranda"
-            size="md"
-            leftSection={<Icon name="i-arrow" size={18} />}
-          >
+          <Button component={Link} to="/" size="md" leftSection={<Icon name="i-arrow" size={18} />}>
             Kembali ke beranda
           </Button>
         </Stack>

@@ -1,4 +1,5 @@
 import { IconArrowRight, IconBook, IconCheck, IconShieldCheck } from '@tabler/icons-react';
+import { Link } from 'react-router-dom';
 import {
   Anchor,
   Badge,
@@ -110,8 +111,8 @@ export function HomePage() {
                 <Group gap={12} className="hero-actions">
                   <DownloadButton size="lg" />
                   <Button
-                    component="a"
-                    href="#/fitur"
+                    component={Link}
+                    to="/fitur"
                     variant="outline"
                     size="lg"
                     rightSection={<IconArrowRight size={18} />}
@@ -235,7 +236,7 @@ export function HomePage() {
               title="Kebutuhan warung Anda, dalam satu aplikasi."
               description="Mengikuti alur kerja warung sehari-hari, supaya setiap pencatatan terasa sederhana."
             />
-            <Anchor href="#/fitur" className="text-link">
+            <Anchor component={Link} to="/fitur" className="text-link">
               Semua fitur <IconArrowRight size={17} />
             </Anchor>
           </Group>
@@ -381,8 +382,8 @@ export function HomePage() {
                   </List.Item>
                 </List>
                 <Button
-                  component="a"
-                  href="#/privasi"
+                  component={Link}
+                  to="/privasi"
                   variant="white"
                   mt={30}
                   rightSection={<IconArrowRight size={17} />}
@@ -407,7 +408,7 @@ export function HomePage() {
             <PricingCards />
           </Box>
           <Text ta="center" size="xs" c="dimmed" mt={23}>
-            <Anchor href="#/harga" size="xs">
+            <Anchor component={Link} to="/harga" size="xs">
               Lihat informasi ketersediaan
             </Anchor>
           </Text>
@@ -424,8 +425,8 @@ export function HomePage() {
                 description="Beberapa jawaban untuk membantu Anda mengenal WarungKu lebih dekat."
               />
               <Button
-                component="a"
-                href="#/panduan"
+                component={Link}
+                to="/panduan"
                 variant="outline"
                 mt="xl"
                 rightSection={<IconArrowRight size={17} />}
@@ -455,8 +456,8 @@ export function HomePage() {
             <Group justify="center" gap={14}>
               <DownloadButton label="Unduh Warungku" variant="white" size="lg" />
               <Button
-                component="a"
-                href="#/harga"
+                component={Link}
+                to="/harga"
                 variant="outline"
                 color="white"
                 size="lg"

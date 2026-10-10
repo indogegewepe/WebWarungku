@@ -40,14 +40,25 @@ Total saldo mengikuti perhitungan aplikasi yang dijelaskan pada panduan dashboar
 
 ## Halaman dan interaksi
 
-- `#/beranda`: pengenalan, preview Dashboard/Kasir/Pengeluaran/Utang-Piutang, fitur utama/tambahan, langkah penggunaan, privasi, ketersediaan aplikasi, FAQ, dan CTA.
-- `#/fitur`: delapan fitur yang tersedia, definisi informasi dashboard, dan penjelasan penggunaan.
-- `#/harga`: kemampuan saat ini, status kanal unduhan, informasi ketersediaan harga resmi, dan FAQ.
-- `#/panduan`: panduan kemampuan yang tersedia dan FAQ.
-- `#/privasi` serta `#/syarat`: dokumen draf yang menjelaskan data penjualan, pengeluaran, menu, dan utang-piutang.
+- `/`: pengenalan, preview Dashboard/Kasir/Pengeluaran/Utang-Piutang, fitur utama/tambahan, langkah penggunaan, privasi, ketersediaan aplikasi, FAQ, dan CTA.
+- `/fitur`: delapan fitur yang tersedia, definisi informasi dashboard, dan penjelasan penggunaan.
+- `/harga`: kemampuan saat ini, status kanal unduhan, informasi ketersediaan harga resmi, dan FAQ.
+- `/panduan`: panduan kemampuan yang tersedia dan FAQ.
+- `/privasi` serta `/syarat`: dokumen draf yang menjelaskan data penjualan, pengeluaran, menu, dan utang-piutang.
 - Rute lain menampilkan halaman 404.
 
-Menu seluler, accordion, tab preview, dan modal informasi unduhan tetap dapat digunakan. Routing berbasis hash mendukung hosting statis. Tidak ada animasi JavaScript.
+Menu seluler, accordion, tab preview, dan modal informasi unduhan tetap dapat digunakan. Routing memakai URL bersih dan memerlukan SPA fallback; konfigurasi untuk Vercel dan Apache sudah tersedia. Tidak ada animasi JavaScript.
+
+## SEO dan Google Search Console
+
+- Domain kanonis: `https://warungku.bagasuwaidha.my.id/`.
+- `public/robots.txt` mengizinkan crawler dan menunjuk ke sitemap.
+- `public/sitemap.xml` memuat seluruh halaman publik yang layak diindeks.
+- Judul, deskripsi, canonical, Open Graph, Twitter Card, dan robots meta diperbarui per halaman.
+- Halaman yang tidak ditemukan diberi `noindex, nofollow`.
+- Verifikasi Google Search Console tetap disediakan melalui meta tag pada `index.html`.
+
+Sesudah versi terbaru dideploy, tambahkan `sitemap.xml` di Google Search Console dan gunakan Inspeksi URL pada halaman utama untuk meminta pengindeksan. Pastikan `/fitur` dan URL bersih lainnya dapat dibuka langsung tanpa 404 dari server.
 
 ## Mengubah konten dan placeholder
 
