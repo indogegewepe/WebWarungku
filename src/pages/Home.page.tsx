@@ -419,20 +419,22 @@ export function HomePage() {
         <Container size="lg">
           <Grid gap={{ base: 35, md: 68 }}>
             <Grid.Col span={{ base: 12, md: 5 }}>
-              <SectionHeading
-                eyebrow="Tanya WarungKu"
-                title="Masih ada yang ingin ditanyakan?"
-                description="Beberapa jawaban untuk membantu Anda mengenal WarungKu lebih dekat."
-              />
-              <Button
-                component={Link}
-                to="/panduan"
-                variant="outline"
-                mt="xl"
-                rightSection={<IconArrowRight size={17} />}
-              >
-                FAQ & Panduan lengkap
-              </Button>
+              <Box className="faq-aside">
+                <SectionHeading
+                  eyebrow="Tanya WarungKu"
+                  title="Masih ada yang ingin ditanyakan?"
+                  description="Beberapa jawaban untuk membantu Anda mengenal WarungKu lebih dekat."
+                />
+                <Button
+                  component={Link}
+                  to="/panduan"
+                  variant="outline"
+                  mt="xl"
+                  rightSection={<IconArrowRight size={17} />}
+                >
+                  FAQ & Panduan lengkap
+                </Button>
+              </Box>
             </Grid.Col>
             <Grid.Col span={{ base: 12, md: 7 }}>
               <FaqAccordion />

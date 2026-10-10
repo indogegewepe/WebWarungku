@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "WarungKu — Aplikasi Kasir dan Keuangan Warung",
+  "short_name": "WarungKu",
+  "description": "Aplikasi kasir dan pencatatan keuangan operasional warung untuk penjualan, pengeluaran, utang-piutang, laporan, serta backup data.",
+  "lang": "id-ID",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#ae4625",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

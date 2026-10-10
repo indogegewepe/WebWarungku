@@ -59,6 +59,18 @@ describe('WarungKu pages', () => {
       'href',
       'https://warungku.bagasuwaidha.my.id/fitur'
     );
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      'https://warungku.bagasuwaidha.my.id/fitur'
+    );
+    expect(document.head.querySelector('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://warungku.bagasuwaidha.my.id/android-chrome-512x512.png'
+    );
+    expect(document.head.querySelector('meta[name="twitter:image"]')).toHaveAttribute(
+      'content',
+      'https://warungku.bagasuwaidha.my.id/android-chrome-512x512.png'
+    );
   });
 
   it('prevents unknown application routes from being indexed', async () => {

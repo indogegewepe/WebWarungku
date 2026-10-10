@@ -671,6 +671,13 @@ a {
   color: var(--muted);
 }
 
+@media (min-width: 62em) {
+  .faq-aside {
+    position: sticky;
+    top: 120px;
+  }
+}
+
 @media (max-width: 62em) {
   .hero {
     padding-top: 45px;

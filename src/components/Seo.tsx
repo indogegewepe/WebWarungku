@@ -10,6 +10,8 @@ interface PageSeo {
 
 const defaultDescription =
   'WarungKu adalah aplikasi kasir dan pencatatan keuangan warung untuk penjualan, pengeluaran, utang-piutang, laporan Excel, serta backup data.';
+const socialImagePath = '/android-chrome-512x512.png';
+const socialImageAlt = 'Logo aplikasi WarungKu';
 
 const pageSeo: Record<string, PageSeo> = {
   '/': {
@@ -78,6 +80,7 @@ export function Seo() {
     };
     const siteUrl = siteConfig.siteUrl.replace(/\/$/, '');
     const canonicalUrl = `${siteUrl}${normalizedPath === '/' ? '/' : normalizedPath}`;
+    const socialImageUrl = `${siteUrl}${socialImagePath}`;
 
     document.title = seo.title;
     setCanonical(canonicalUrl);
@@ -92,10 +95,20 @@ export function Seo() {
       content: seo.description,
     });
     setMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
+    setMeta('meta[property="og:image"]', { property: 'og:image', content: socialImageUrl });
+    setMeta('meta[property="og:image:alt"]', {
+      property: 'og:image:alt',
+      content: socialImageAlt,
+    });
     setMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: seo.title });
     setMeta('meta[name="twitter:description"]', {
       name: 'twitter:description',
       content: seo.description,
+    });
+    setMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: socialImageUrl });
+    setMeta('meta[name="twitter:image:alt"]', {
+      name: 'twitter:image:alt',
+      content: socialImageAlt,
     });
   }, [pathname]);
 
