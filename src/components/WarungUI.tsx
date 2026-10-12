@@ -39,7 +39,14 @@ import {
   Title,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { coreFeatureSummary, faqs, siteConfig } from '../data/content';
+import {
+  coreFeatureSummary,
+  editionInformation,
+  faqSupplements,
+  faqs,
+  offlineEditionNote,
+  siteConfig,
+} from '../data/content';
 
 const icons = {
   'i-arrow': IconArrowRight,
@@ -194,14 +201,19 @@ export function MediaPlaceholder({
 
 export function FaqAccordion({ items = faqs }: { items?: { q: string; a: string }[] }) {
   return (
-    <Accordion variant="separated" radius="md" transitionDuration={0} className="faq-accordion">
+    <Accordion variant="separated" radius="md" className="faq-accordion">
       {items.map((item, index) => (
-        <Accordion.Item value={`faq-${index}`} key={item.q}>
+        <Accordion.Item value={`faq-${index}`} key={item.q} data-scroll-reveal>
           <Accordion.Control>{item.q}</Accordion.Control>
           <Accordion.Panel>
             <Text size="sm" lh={1.85} c="dimmed">
               {item.a}
             </Text>
+            {faqSupplements[item.q] && (
+              <Text size="sm" lh={1.85} c="dimmed" mt="sm">
+                {faqSupplements[item.q]}
+              </Text>
+            )}
           </Accordion.Panel>
         </Accordion.Item>
       ))}
@@ -209,10 +221,35 @@ export function FaqAccordion({ items = faqs }: { items?: { q: string; a: string 
   );
 }
 
+export function EditionInformation() {
+  return (
+    <Box component="section" aria-labelledby="edition-information-title" mt="xl">
+      <Title order={3} id="edition-information-title">
+        {editionInformation.title}
+      </Title>
+      <Text size="sm" c="dimmed" lh={1.8} mt="sm">
+        {editionInformation.availability}
+      </Text>
+      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg" mt="lg">
+        {editionInformation.editions.map((edition) => (
+          <Box key={edition.name}>
+            <Text fw={700} size="sm">
+              {edition.name}
+            </Text>
+            <Text size="sm" c="dimmed" lh={1.8} mt={6}>
+              {edition.description}
+            </Text>
+          </Box>
+        ))}
+      </SimpleGrid>
+    </Box>
+  );
+}
+
 export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolean }) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xl" className="pricing-grid">
-      <Card className="price-card" padding="xl">
+      <Card className="price-card" padding="xl" data-scroll-reveal>
         <Stack gap="lg" h="100%">
           <Group justify="space-between">
             <ThemeIcon size={44} variant="light" color="gray" radius="md">
@@ -233,6 +270,9 @@ export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolea
             <Text c="dimmed" size="xs" mt={4}>
               Pencatatan utama dapat digunakan tanpa internet.
             </Text>
+            <Text c="dimmed" size="xs" mt="sm" lh={1.8}>
+              {offlineEditionNote}
+            </Text>
           </Box>
           <Divider />
           <List spacing="md" size="sm" icon={<IconCheck size={18} className="check-icon" />}>
@@ -251,7 +291,7 @@ export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolea
           </Box>
         </Stack>
       </Card>
-      <Card className="price-card availability-card" padding="xl">
+      <Card className="price-card availability-card" padding="xl" data-scroll-reveal>
         <Stack gap="lg" h="100%">
           <Group justify="space-between">
             <ThemeIcon size={44} variant="light" radius="md">

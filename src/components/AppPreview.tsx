@@ -49,9 +49,15 @@ const amounts = [
   receivables,
 ];
 const menuItems = [
-  { name: 'Nasi goreng', detail: '1 porsi · harga transaksi', amount: 18000 },
-  { name: 'Es teh', detail: '2 gelas · sedikit es', amount: 10000 },
+  { name: 'Es Jeruk (Sedikit Es)', quantity: 1, price: 3000 },
+  { name: 'Es Jeruk (Bungkus)', quantity: 1, price: 3000 },
+  { name: 'Es Teh (Jumbo)', quantity: 1, price: 4000 },
+  { name: 'Es Teh', quantity: 1, price: 3000 },
+  { name: 'Nasi Goreng (Setengah)', quantity: 1, price: 12500 },
+  { name: 'Nasi Goreng', quantity: 1, price: 15000 },
+  { name: 'Nasi Goreng (Jumbo)', quantity: 1, price: 17500 },
 ];
+const receiptTotal = menuItems.reduce((total, item) => total + item.quantity * item.price, 0);
 const expenses = [
   {
     name: 'Pembelian bahan',
@@ -81,16 +87,16 @@ function MenuRows() {
           <ThemeIcon size={34} radius="md" variant="light" color="gray">
             <Icon name="i-menu" size={18} />
           </ThemeIcon>
-          <Box flex={1}>
+          <Box flex={1} miw={0}>
             <Text size="xs" fw={700}>
               {item.name}
             </Text>
             <Text size="xs" c="dimmed">
-              {item.detail}
+              {item.quantity} × {formatRupiah(item.price)}
             </Text>
           </Box>
-          <Text size="xs" fw={700}>
-            {formatRupiah(item.amount)}
+          <Text size="xs" fw={700} style={{ flexShrink: 0 }}>
+            {formatRupiah(item.quantity * item.price)}
           </Text>
         </Group>
       ))}
@@ -358,7 +364,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
           Total
         </Text>
         <Text fw={800} c="warung.8">
-          Rp28.000
+          {formatRupiah(receiptTotal)}
         </Text>
       </Group>
       <Group justify="center" className="saved-label" mt="lg" gap={7}>
@@ -368,7 +374,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
         </Text>
       </Group>
       <Text className="preview-caption" mt="md">
-        Harga transaksi dan catatan variasi · data contoh
+        Contoh transaksi dengan catatan pesanan dan harga yang disesuaikan saat penjualan.
       </Text>
     </Paper>
   );
@@ -377,7 +383,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
 function PhoneScreen({ screen }: { screen: string }) {
   if (screen !== 'dashboard') {
     return (
-      <Box className="phone-detail">
+      <Box className={`phone-detail${screen === 'kasir' ? ' phone-detail-receipt' : ''}`}>
         <Text size="xs" c="dimmed" mb={12}>
           Warung Bu Sari
         </Text>

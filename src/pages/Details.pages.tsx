@@ -21,6 +21,7 @@ import {
 } from '@mantine/core';
 import {
   DownloadButton,
+  EditionInformation,
   FaqAccordion,
   Icon,
   MediaPlaceholder,
@@ -33,13 +34,17 @@ import {
   coreFeatureSummary,
   dashboardMetrics,
   features,
+  featureSupplements,
+  guideSupplements,
   guides,
   legalContent,
   siteConfig,
+  offlineEditionNote,
 } from '../data/content';
 import classes from './Details.module.css';
 
 export function FeaturesPage() {
+  const visibleFeatures = features.filter((feature) => !feature.hidden);
   const scrollToFeature = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
   };
@@ -55,7 +60,7 @@ export function FeaturesPage() {
             description={appDefinition}
           />
           <Group gap="xs" component="nav" aria-label="Lompat ke fitur" mt="xl">
-            {features.map((feature) => (
+            {visibleFeatures.map((feature) => (
               <Button
                 key={feature.id}
                 size="xs"
@@ -74,7 +79,7 @@ export function FeaturesPage() {
       <section className="section" style={{ paddingTop: 24 }}>
         <Container size="lg">
           <Stack gap="xl">
-            {features.map((feature, index) => (
+            {visibleFeatures.map((feature, index) => (
               <Card
                 key={feature.id}
                 component="article"
@@ -82,6 +87,7 @@ export function FeaturesPage() {
                 withBorder
                 radius="lg"
                 className={classes.featureCard}
+                data-scroll-reveal
               >
                 <Grid gap={{ base: 'xl', md: 48 }} align="center">
                   <Grid.Col span={{ base: 12, md: 7 }}>
@@ -107,6 +113,11 @@ export function FeaturesPage() {
                         <Text c="dimmed" lh={1.8}>
                           {feature.problem}
                         </Text>
+                        {featureSupplements[feature.id] && (
+                          <Text c="dimmed" lh={1.8} mt="sm">
+                            {featureSupplements[feature.id]}
+                          </Text>
+                        )}
                       </Box>
                       {feature.id === 'f-dashboard' && (
                         <Box component="section" aria-label="Arti angka pada ringkasan penjualan">
@@ -196,10 +207,15 @@ export function PricingPage() {
     {
       label: 'Pencatatan tanpa internet',
       status: (
-        <ComparisonValue
-          text="Data tersimpan di HP Anda. Pencatatan dapat digunakan tanpa internet."
-          available
-        />
+        <Stack gap="xs">
+          <ComparisonValue
+            text="Data tersimpan di HP Anda. Pencatatan dapat digunakan tanpa internet."
+            available
+          />
+          <Text size="sm" c="dimmed" lh={1.8}>
+            {offlineEditionNote}
+          </Text>
+        </Stack>
       ),
     },
     {
@@ -258,6 +274,7 @@ export function PricingPage() {
       <section className="section" style={{ paddingTop: 24 }}>
         <Container size="lg">
           <PricingCards onPricingPage />
+          <EditionInformation />
           <Box mt={64}>
             <Title order={2} size="h3" mb="lg">
               Kemampuan Warungku saat ini.
@@ -338,12 +355,11 @@ export function GuidesPage() {
             <Accordion
               variant="separated"
               radius="md"
-              transitionDuration={0}
               defaultValue={guides.length > 0 ? 'guide-0' : undefined}
               classNames={{ item: classes.guideItem, control: classes.guideControl }}
             >
               {guides.map((guide, index) => (
-                <Accordion.Item key={guide.title} value={`guide-${index}`}>
+                <Accordion.Item key={guide.title} value={`guide-${index}`} data-scroll-reveal>
                   <Accordion.Control>
                     <Group gap="sm" wrap="nowrap" justify="space-between" pr="xs">
                       <Group gap="sm" wrap="nowrap">
@@ -365,6 +381,11 @@ export function GuidesPage() {
                         <List.Item key={step}>{step}</List.Item>
                       ))}
                     </List>
+                    {guideSupplements[guide.title] && (
+                      <Text size="sm" c="dimmed" lh={1.8} mb="md">
+                        {guideSupplements[guide.title]}
+                      </Text>
+                    )}
                     {guide.note && (
                       <Alert
                         color="warung"

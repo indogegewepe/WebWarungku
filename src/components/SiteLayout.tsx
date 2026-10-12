@@ -14,14 +14,16 @@ import {
   Stack,
   Text,
   ThemeIcon,
+  Transition,
 } from '@mantine/core';
-import { useDisclosure, useHotkeys } from '@mantine/hooks';
+import { useDisclosure, useHotkeys, useReducedMotion } from '@mantine/hooks';
 import { appDefinition, siteConfig } from '../data/content';
 import { Seo } from './Seo';
+import { useScrollReveal } from './useScrollReveal';
 import { DownloadButton } from './WarungUI';
 
 const navigation = [
-  { path: '/beranda', label: 'Beranda' },
+  { path: '/', label: 'Beranda' },
   { path: '/fitur', label: 'Fitur' },
   { path: '/harga', label: 'Ketersediaan' },
   { path: '/panduan', label: 'Pertanyaan umum & Panduan' },
@@ -140,6 +142,8 @@ function SiteFooter() {
 export function SiteLayout() {
   const [opened, { toggle, close }] = useDisclosure(false);
   const { pathname } = useLocation();
+  const reducedMotion = useReducedMotion();
+  useScrollReveal(pathname);
   useHotkeys([['Escape', close]]);
   useEffect(() => {
     close();
@@ -150,16 +154,15 @@ export function SiteLayout() {
     <NavLink
       key={item.path}
       to={item.path}
+      end={item.path === '/'}
       onClick={close}
-      className={({ isActive }) =>
-        `nav-link${isActive || (pathname === '/' && item.path === '/beranda') ? ' active' : ''}`
-      }
+      className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
     >
       {item.label}
     </NavLink>
   ));
   return (
-    <AppShell header={{ height: 78 }} padding={0} transitionDuration={0}>
+    <AppShell header={{ height: 78 }} padding={0}>
       <Seo />
       <a
         className="skip-link"
@@ -192,24 +195,34 @@ export function SiteLayout() {
             />
           </Group>
         </Container>
-        {opened && (
-          <Box
-            id="mobile-navigation"
-            component="nav"
-            aria-label="Navigasi seluler"
-            hiddenFrom="md"
-            className="mobile-navigation"
-          >
-            <Container size="lg">
-              <Stack gap={5}>
-                {links}
-                <Box mt="sm">
-                  <DownloadButton fullWidth label="Unduh Aplikasi" />
-                </Box>
-              </Stack>
-            </Container>
-          </Box>
-        )}
+        <Transition
+          mounted={opened}
+          transition="slide-down"
+          duration={reducedMotion ? 0 : 400}
+          timingFunction="ease"
+        >
+          {(styles) => (
+            <Box
+              id="mobile-navigation"
+              component="nav"
+              aria-label="Navigasi seluler"
+              hiddenFrom="md"
+              className="mobile-navigation"
+              style={styles}
+              inert={!opened}
+              aria-hidden={!opened}
+            >
+              <Container size="lg">
+                <Stack gap={5}>
+                  {links}
+                  <Box mt="sm">
+                    <DownloadButton fullWidth label="Unduh Aplikasi" />
+                  </Box>
+                </Stack>
+              </Container>
+            </Box>
+          )}
+        </Transition>
       </AppShell.Header>
       <AppShell.Main id="main" tabIndex={-1} className="site-main">
         <Outlet />

@@ -21,13 +21,14 @@ import {
 import { FeaturePreview, HeroPhone } from '../components/AppPreview';
 import {
   DownloadButton,
+  EditionInformation,
   FaqAccordion,
   Icon,
   PricingCards,
   SectionHeading,
   StatusBadge,
 } from '../components/WarungUI';
-import { appDefinition, homeFeatures, moreFeatures } from '../data/content';
+import { appDefinition, homeFeatures, moreFeatures, offlineEditionNote } from '../data/content';
 
 const featureIcons = ['i-wallet', 'i-receipt', 'i-coin', 'i-chart'];
 const problems = [
@@ -242,7 +243,7 @@ export function HomePage() {
           </Group>
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
             {homeFeatures.map((feature, index) => (
-              <Card key={feature.num} padding={0} className="home-feature-card">
+              <Card key={feature.num} padding={0} className="home-feature-card" data-scroll-reveal>
                 <Box className="feature-visual">
                   <FeaturePreview kind={feature.vg} />
                 </Box>
@@ -319,7 +320,7 @@ export function HomePage() {
           />
           <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="xl" mt={48}>
             {steps.map((step, index) => (
-              <Stack gap={17} key={step.title} className="step-card">
+              <Stack gap={17} key={step.title} className="step-card" data-scroll-reveal>
                 <Group justify="space-between">
                   <ThemeIcon size={48} radius="md" variant="white">
                     <Icon name={step.icon} size={25} />
@@ -359,6 +360,11 @@ export function HomePage() {
                     <Text size="xs" c="dimmed" lh={1.85}>
                       {point.description}
                     </Text>
+                    {point.icon === 'i-wifioff' && (
+                      <Text size="xs" c="dimmed" lh={1.85}>
+                        {offlineEditionNote}
+                      </Text>
+                    )}
                   </Stack>
                 ))}
               </SimpleGrid>
@@ -406,6 +412,7 @@ export function HomePage() {
           />
           <Box mt={45}>
             <PricingCards />
+            <EditionInformation />
           </Box>
           <Text ta="center" size="xs" c="dimmed" mt={23}>
             <Anchor component={Link} to="/harga" size="xs">

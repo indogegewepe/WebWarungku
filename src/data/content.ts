@@ -32,6 +32,7 @@ export interface MoreFeature {
 
 export interface Feature {
   id: string;
+  hidden?: boolean;
   icon: string;
   name: string;
   status: FeatureStatus;
@@ -81,6 +82,52 @@ export const appDefinition =
 
 export const coreFeatureSummary =
   'Kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, serta pencadangan dan pemulihan data.';
+
+export const offlineEditionNote =
+  '*Fitur inti offline tersedia pada WarungKu Pro. Versi Gratis membutuhkan koneksi internet untuk fitur operasional.';
+
+export const editionInformation = {
+  title: 'Kenali edisi Gratis dan Pro',
+  availability:
+    'Distribusi kedua edisi belum diumumkan. Edisi Gratis sedang disiapkan; harga Pro dan model pembayarannya belum diumumkan. Tautan unduhan resmi belum dicantumkan.',
+  editions: [
+    {
+      name: 'WarungKu Gratis',
+      description:
+        'Dengan iklan. Internet diperlukan untuk fitur operasional; catatan usaha tetap tersimpan di HP.',
+    },
+    {
+      name: 'WarungKu Pro',
+      description:
+        'Tanpa iklan. Fitur inti dapat digunakan offline; catatan usaha tetap tersimpan di HP. Tata letak struk khusus Pro masih Coming soon.',
+    },
+  ],
+};
+
+export const featureSupplements: Record<string, string> = {
+  'f-dashboard':
+    'Total saldo bukan keuntungan bersih. Gunakan ringkasan untuk memantau catatan usaha dengan tetap memperhatikan batas perhitungan saldo di bawah ini.',
+  'f-transaksi':
+    'Kurangi pencatatan manual: total dihitung otomatis dari harga dan jumlah. Sesuaikan harga sesuai pesanan, misalnya setengah porsi atau jumbo; harga porsi tidak ditentukan otomatis. Setelah disimpan, bagikan nota sebagai gambar PNG melalui detail penjualan.',
+  'f-laporan':
+    'Kurangi pekerjaan menyusun rekap secara manual dan gunakan file Excel untuk dokumentasi atau evaluasi. Laporan belum menghitung keuntungan bersih usaha secara lengkap.',
+  'f-riwayat':
+    'Detail pembelian yang tersimpan memuat menu, jumlah, harga, subtotal, total, dan metode pembayaran. Periksa kembali saat detail pesanan terlupakan, lalu gunakan Bagikan Nota (PNG) jika diperlukan. Berbagi gambar nota bukan pencetakan langsung ke printer.',
+  'f-pengaturan':
+    'Backup menghasilkan berkas JSON secara manual. Simpan salinannya di tempat lain agar dapat diakses jika HP rusak atau hilang, lalu gunakan Restore saat berganti HP. Restore mengganti data saat ini; cadangkan dahulu data yang masih diperlukan. Tidak ada sinkronisasi cloud otomatis.',
+};
+
+export const faqSupplements: Record<string, string> = {
+  'Apakah Warungku bisa digunakan tanpa internet?': offlineEditionNote,
+  'Bagaimana cara memindahkan atau memulihkan data?':
+    'Cadangan dibuat secara manual dalam berkas JSON. Simpan salinannya di tempat lain agar tetap dapat diakses jika HP lama rusak atau hilang.',
+};
+
+export const guideSupplements: Record<string, string> = {
+  'Mencatat penjualan melalui Kasir': featureSupplements['f-transaksi'],
+  'Membuat cadangan data':
+    'File cadangan menggunakan format JSON dan dibuat secara manual, tanpa sinkronisasi cloud otomatis.',
+};
 
 export const dashboardMetrics: { label: string; description: string }[] = [
   {
@@ -172,6 +219,22 @@ export const faqs: Faq[] = [
     a: siteConfig.contactEmail
       ? `Hubungi pengembang melalui ${siteConfig.contactEmail}. Anda juga dapat memeriksa halaman Panduan untuk pertanyaan penggunaan umum.`
       : 'Kontak bantuan sedang disiapkan dan akan diumumkan di halaman ini serta bagian bawah situs. Anda dapat memeriksa halaman Panduan untuk pertanyaan penggunaan umum.',
+  },
+  {
+    q: 'Apakah WarungKu gratis?',
+    a: `${editionInformation.availability} Gratis dirancang dengan iklan dan membutuhkan internet untuk fitur operasional. Pro tanpa iklan dan mendukung offline.`,
+  },
+  {
+    q: 'Bagaimana cara melihat kembali detail transaksi?',
+    a: 'Buka Riwayat transaksi, lalu pilih transaksi penjualan untuk memeriksa menu, jumlah, harga, subtotal, total, dan metode pembayaran yang tersimpan. Gunakan Bagikan Nota (PNG) untuk membagikan gambar nota kepada pelanggan.',
+  },
+  {
+    q: 'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
+    a: 'Belum. Daftar menu mengatur nama, satuan, harga jual, dan status aktif. Pembelian bahan merupakan catatan pengeluaran, bukan pengelolaan jumlah stok atau inventaris.',
+  },
+  {
+    q: 'Apakah WarungKu dapat menghitung keuntungan bersih?',
+    a: 'Belum secara lengkap. Dashboard dan laporan membantu meninjau penjualan serta pengeluaran yang dicatat. Total saldo bukan keuntungan bersih dan memiliki batas perhitungan yang dijelaskan pada ringkasan penjualan.',
   },
 ];
 
@@ -366,6 +429,7 @@ export const features: Feature[] = [
   },
   {
     id: 'f-pre-order',
+    hidden: true,
     icon: 'i-receipt',
     name: 'Pesanan di muka',
     status: 'kembang',
@@ -380,6 +444,7 @@ export const features: Feature[] = [
   },
   {
     id: 'f-open-bill',
+    hidden: true,
     icon: 'i-wallet',
     name: 'Tagihan sementara',
     status: 'kembang',
@@ -542,6 +607,8 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         title: '2. Data tersimpan di HP dan dapat digunakan tanpa internet',
         paragraphs: [
           'Catatan usaha utama disimpan di HP Anda. Pencatatan usaha dapat digunakan tanpa internet. Situs web ini menyediakan informasi aplikasi dan tidak membaca data keuangan warung Anda dari jarak jauh. Pengembang tidak memiliki akses ke data transaksi Anda.',
+          offlineEditionNote,
+          'Edisi Gratis menggunakan layanan iklan Google yang membutuhkan internet; Pro tidak menampilkan iklan. Pemrosesan data layanan iklan mengikuti Kebijakan Privasi Google (https://policies.google.com/privacy). Rincian layanan iklan perlu dilengkapi dan ditinjau sebelum draf ini difinalkan.',
         ],
       },
       {
@@ -605,6 +672,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         paragraphs: [
           'Anda diperbolehkan menggunakan Warungku untuk keperluan usaha Anda sendiri. Anda bertanggung jawab atas keakuratan data yang dimasukkan ke dalam aplikasi.',
           'Pencatatan kegiatan usaha dapat digunakan tanpa internet dengan data yang tersimpan di HP.',
+          offlineEditionNote,
           dashboardMetrics[0].description,
         ],
       },

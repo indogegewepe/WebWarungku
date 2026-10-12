@@ -84,11 +84,11 @@ describe('WarungKu pages', () => {
     });
   });
 
-  it('documents current and planned feature groups with their correct status', () => {
+  it('shows available features and hides pre-order and open-bill cards and navigation', () => {
     renderPage('/fitur');
     const featureCards = screen.getAllByRole('article');
 
-    expect(featureCards).toHaveLength(10);
+    expect(featureCards).toHaveLength(8);
     for (const card of featureCards.slice(0, 8)) {
       expect(within(card).getByText('Tersedia')).toBeVisible();
     }
@@ -105,12 +105,8 @@ describe('WarungKu pages', () => {
       expect(screen.getByRole('heading', { level: 2, name: feature })).toBeVisible();
     }
     for (const feature of [/^Pesanan di muka$/i, /^Tagihan sementara$/i]) {
-      const heading = screen.getByRole('heading', { level: 2, name: feature });
-      const card = heading.closest('article');
-
-      expect(card).not.toBeNull();
-      expect(within(card as HTMLElement).getByText('Dalam pengembangan')).toBeVisible();
-      expect(within(card as HTMLElement).getByText('Kemampuan yang direncanakan')).toBeVisible();
+      expect(screen.queryByRole('heading', { level: 2, name: feature })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: feature })).not.toBeInTheDocument();
     }
     expect(screen.getAllByRole('img', { name: /^Tampilan /i })).toHaveLength(8);
   });
@@ -145,19 +141,70 @@ describe('WarungKu pages', () => {
   });
 
   it.each(['/beranda', '/fitur', '/harga', '/panduan', '/privasi', '/syarat'])(
-    'keeps unsupported inventory claims out of %s',
+    'keeps unsupported capability and pricing promises out of %s',
     (path) => {
       renderPage(path);
 
       expect(document.body.textContent).not.toMatch(
-        /\b(stok|stock|sku|barcode|inventaris|inventory|ingredients|gudang|restock)\b|kedaluwarsa|bahan baku/i
+        /\b(sku|barcode|ingredients|gudang|restock)\b|kedaluwarsa|stok otomatis|sinkronisasi otomatis/i
       );
       expect(document.body.textContent).not.toMatch(/Premium|AdMob|Google Play Billing|Rp99\.000/i);
     }
   );
+
+  it('adds edition details while retaining the original pricing cards', () => {
+    renderPage('/harga');
+    expect(screen.getByRole('heading', { name: 'Catatan usaha di HP' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Unduhan resmi' })).toBeVisible();
+    const editions = screen.getByRole('region', { name: 'Kenali edisi Gratis dan Pro' });
+    expect(editions.textContent).toMatch(/Distribusi kedua edisi belum diumumkan/);
+    expect(editions.textContent).toMatch(/Gratis.*Dengan iklan.*Internet diperlukan/s);
+    expect(editions.textContent).toMatch(/Pro.*Tanpa iklan.*offline.*Coming soon/s);
+    const offlineRow = screen.getByRole('row', { name: /Pencatatan tanpa internet/ });
+    expect(offlineRow.textContent).toMatch(/offline.*berlaku pada WarungKu Pro/);
+    expect(offlineRow.textContent).toMatch(/Gratis membutuhkan internet/);
+  });
+
+  it('adds automatic totals, PNG receipts, backup format, and financial limits', () => {
+    renderPage('/fitur');
+    const cashier = document.getElementById('f-transaksi')!;
+    expect(cashier.textContent).toMatch(/total dihitung otomatis dari harga dan jumlah/);
+    expect(cashier.textContent).toMatch(/harga porsi tidak ditentukan otomatis/);
+    expect(cashier.textContent).toMatch(/gambar PNG/);
+    expect(document.getElementById('f-dashboard')!.textContent).toMatch(/bukan keuntungan bersih/);
+    expect(document.getElementById('f-laporan')!.textContent).toMatch(
+      /belum menghitung keuntungan bersih/
+    );
+    expect(document.getElementById('f-pengaturan')!.textContent).toMatch(
+      /JSON.*manual.*tempat lain.*berganti HP/s
+    );
+    expect(document.getElementById('f-riwayat')!.textContent).toMatch(
+      /menu, jumlah, harga, subtotal, total/
+    );
+  });
 });
 
 describe('WarungKu interactions', () => {
+  it.each([
+    ['Apakah WarungKu gratis?', /Distribusi kedua edisi belum diumumkan/],
+    ['Bagaimana cara melihat kembali detail transaksi?', /Bagikan Nota \(PNG\)/],
+    [
+      'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
+      /Belum\..*bukan pengelolaan jumlah stok/,
+    ],
+    [
+      'Apakah WarungKu dapat menghitung keuntungan bersih?',
+      /Belum secara lengkap.*bukan keuntungan bersih/,
+    ],
+  ])('explains the additional FAQ: %s', async (question, expected) => {
+    const user = userEvent.setup();
+    renderPage('/panduan');
+    await user.click(screen.getByRole('button', { name: question }));
+    const answer = screen.getByRole('region', { name: question });
+    expect(answer).toBeVisible();
+    expect(answer.textContent).toMatch(expected);
+  });
+
   it('makes report periods, Excel export, backup, and restore guides accessible now', async () => {
     const user = userEvent.setup();
     renderPage('/panduan');
@@ -276,6 +323,7 @@ describe('WarungKu interactions', () => {
       name: 'Apakah Warungku bisa digunakan tanpa internet?',
     });
     expect(within(answer).getByText(/Ya\..*tanpa internet/)).toBeVisible();
+    expect(within(answer).getByText(/Gratis membutuhkan internet/)).toBeVisible();
 
     await user.click(question);
 
@@ -297,22 +345,32 @@ describe('WarungKu interactions', () => {
     await user.click(burger);
 
     expect(burger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('navigation', { name: 'Navigasi seluler' })).toBeVisible();
+    await waitFor(() => {
+      expect(screen.getByRole('navigation', { name: 'Navigasi seluler' })).toBeVisible();
+    });
 
     await user.keyboard('{Escape}');
 
-    expect(screen.queryByRole('navigation', { name: 'Navigasi seluler' })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('navigation', { name: 'Navigasi seluler' })
+      ).not.toBeInTheDocument();
+    });
     expect(burger).toHaveAttribute('aria-expanded', 'false');
 
     await user.click(burger);
 
-    const mobileNavigation = screen.getByRole('navigation', { name: 'Navigasi seluler' });
+    const mobileNavigation = await screen.findByRole('navigation', { name: 'Navigasi seluler' });
     await user.click(within(mobileNavigation).getByRole('link', { name: 'Fitur' }));
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Semua yang WarungKu tawarkan.' })
     ).toBeVisible();
-    expect(screen.queryByRole('navigation', { name: 'Navigasi seluler' })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('navigation', { name: 'Navigasi seluler' })
+      ).not.toBeInTheDocument();
+    });
     expect(screen.getByRole('button', { name: 'Buka menu navigasi' })).toHaveAttribute(
       'aria-expanded',
       'false'
