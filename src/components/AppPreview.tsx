@@ -60,14 +60,14 @@ const expenses = [
     icon: 'i-receipt',
   },
   {
-    name: 'Biaya operasional',
+    name: 'Biaya menjalankan warung',
     detail: 'Gas dan kemasan · hari ini',
     amount: example.operatingExpenses,
     icon: 'i-coin',
   },
 ];
 const screens = [
-  { value: 'dashboard', label: 'Dashboard', icon: 'i-chart' },
+  { value: 'dashboard', label: 'Ringkasan', icon: 'i-chart' },
   { value: 'kasir', label: 'Kasir', icon: 'i-receipt' },
   { value: 'pengeluaran', label: 'Pengeluaran', icon: 'i-coin' },
   { value: 'utang', label: 'Utang-Piutang', icon: 'i-book' },
@@ -183,7 +183,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
       <Paper withBorder className="feature-preview" p="xl" radius="lg">
         <Group justify="space-between" mb="lg">
           <Text fw={700} size="sm">
-            Dashboard penjualan
+            Ringkasan penjualan
           </Text>
           <Badge variant="light" color="gray" size="xs">
             Data contoh
@@ -204,7 +204,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
             Hari ini
           </Badge>
         </Group>
-        <Text className="preview-label">Pembelian bahan + biaya operasional</Text>
+        <Text className="preview-label">Pembelian bahan + biaya menjalankan warung</Text>
         <Text className="preview-amount" mb="lg">
           {formatRupiah(example.purchasesToday + example.operatingExpenses)}
         </Text>
@@ -283,7 +283,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
           </Text>
         </Group>
         <Text className="preview-caption" mt="lg">
-          Piutang pelanggan dan kewajiban kepada pemasok
+          Piutang pelanggan dan utang kepada pemasok
         </Text>
       </Paper>
     );
@@ -306,7 +306,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
           {[
             { label: 'Penjualan hari ini', amount: example.salesToday },
             { label: 'Pembelian bahan hari ini', amount: example.purchasesToday },
-            { label: 'Biaya operasional hari ini', amount: example.operatingExpenses },
+            { label: 'Biaya menjalankan warung hari ini', amount: example.operatingExpenses },
           ].map((item) => (
             <Group key={item.label} justify="space-between" wrap="nowrap">
               <Text size="xs" c="dimmed">
@@ -325,7 +325,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
           </ThemeIcon>
           <Box>
             <Text size="xs" fw={700}>
-              Ekspor Excel (.xlsx)
+              Simpan ke Excel
             </Text>
             <Text size="xs" c="dimmed">
               Harian · Mingguan · Bulanan · Tahunan
@@ -333,7 +333,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
           </Box>
         </Group>
         <Text className="preview-caption" mt="lg">
-          Contoh laporan dan pilihan periode ekspor
+          Contoh laporan dan pilihan waktu laporan
         </Text>
       </Paper>
     );
@@ -392,7 +392,7 @@ function PhoneScreen({ screen }: { screen: string }) {
       <Group justify="space-between" gap="xs">
         <Box>
           <Text size="xs" c="dimmed">
-            Dashboard penjualan
+            Ringkasan penjualan
           </Text>
           <Text fw={800} size="sm">
             Warung Bu Sari
@@ -459,7 +459,7 @@ export function HeroPhone() {
             </ThemeIcon>
             <Box>
               <Text size="xs" fw={800}>
-                Backup melalui file
+                Cadangan data melalui file
               </Text>
               <Text size="xs" c="dimmed">
                 Tersedia di Pengaturan
@@ -488,10 +488,6 @@ export function HeroPhone() {
           </UnstyledButton>
         ))}
       </Group>
-      <Text c="dimmed" size="xs" ta="center" maw={410}>
-        Ilustrasi antarmuka dengan data contoh. Screenshot aplikasi asli dapat menggantikannya
-        nanti.
-      </Text>
     </Stack>
   );
 }

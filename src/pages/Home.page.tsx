@@ -32,7 +32,7 @@ import { appDefinition, homeFeatures, moreFeatures } from '../data/content';
 const featureIcons = ['i-wallet', 'i-receipt', 'i-coin', 'i-chart'];
 const problems = [
   'Transaksi sulit direkap ketika hanya mengandalkan ingatan atau catatan manual.',
-  'Pembelian bahan dan biaya operasional sering tercecer di catatan yang berbeda.',
+  'Pembelian bahan dan biaya menjalankan warung sering tercecer di catatan yang berbeda.',
   'Piutang pelanggan dan utang modal kepada pemasok perlu dicatat secara terpisah.',
   'Ringkasan usaha dibutuhkan agar keputusan tidak hanya berdasarkan perkiraan.',
 ];
@@ -40,46 +40,46 @@ const steps = [
   {
     title: 'Unduh WarungKu',
     description:
-      'Gunakan kanal unduhan resmi saat tautannya tersedia. Aplikasi tidak memerlukan pembuatan akun.',
+      'Gunakan tautan unduhan resmi saat tautannya tersedia. Aplikasi tidak memerlukan pembuatan akun.',
     icon: 'i-download',
   },
   {
     title: 'Siapkan daftar menu',
-    description: 'Isi nama menu, satuan, dan harga sebagai referensi ketika melakukan penjualan.',
+    description: 'Isi nama menu, satuan, dan harga untuk dipilih saat mencatat penjualan.',
     icon: 'i-store',
   },
   {
     title: 'Catat uang masuk & keluar',
     description:
-      'Gunakan Kasir untuk penjualan dan Pengeluaran untuk pembelian bahan serta biaya operasional.',
+      'Gunakan Kasir untuk penjualan dan Pengeluaran untuk pembelian bahan serta biaya menjalankan warung.',
     icon: 'i-receipt',
   },
   {
     title: 'Baca laporan & cadangkan',
     description:
-      'Lihat dashboard, ekspor rekap ke Excel, lalu simpan backup data melalui Pengaturan.',
+      'Lihat ringkasan penjualan, simpan laporan ke Excel, lalu buat cadangan data melalui Pengaturan.',
     icon: 'i-chart',
   },
 ];
 const privacy = [
   {
     icon: 'i-shield',
-    title: 'Penyimpanan lokal',
-    description: 'Data operasional utama tersimpan di perangkat Anda, bukan di server kami.',
+    title: 'Data tersimpan di HP',
+    description: 'Catatan usaha utama tersimpan di HP Anda. Kami tidak menyimpan catatan tersebut.',
   },
   {
     icon: 'i-info',
-    title: 'Tidak ada dashboard web',
+    title: 'Catatan tidak bisa dibuka di website',
     description: 'Situs ini tidak menyediakan akses untuk membaca transaksi warung Anda dari jauh.',
   },
   {
     icon: 'i-wifioff',
-    title: 'Pencatatan offline',
+    title: 'Pencatatan tanpa internet',
     description: 'Penjualan dan pencatatan keuangan utama dapat digunakan tanpa koneksi internet.',
   },
   {
     icon: 'i-refresh',
-    title: 'Backup melalui file',
+    title: 'Cadangan data melalui file',
     description: 'Cadangkan data ke file dan pulihkan melalui Pengaturan saat diperlukan.',
   },
 ];
@@ -123,7 +123,7 @@ export function HomePage() {
                 <Stack gap={11} mt={3}>
                   {[
                     { icon: 'i-store', label: 'Dirancang untuk warung dan usaha kecil' },
-                    { icon: 'i-shield', label: 'Data operasional tersimpan di perangkat' },
+                    { icon: 'i-shield', label: 'Catatan usaha tersimpan di perangkat' },
                     {
                       icon: 'i-wallet',
                       label: 'Penjualan, pengeluaran, dan laporan dalam satu aplikasi',
@@ -375,7 +375,7 @@ export function HomePage() {
                     tersimpan di perangkat Anda.
                   </List.Item>
                   <List.Item>
-                    File backup dan Excel disimpan atau dibagikan melalui pilihan Anda.
+                    File cadangan dan Excel disimpan atau dibagikan melalui pilihan Anda.
                   </List.Item>
                   <List.Item>
                     Informasi Wi-Fi pada struk hanya ditampilkan jika Anda mengaktifkan opsinya.
@@ -401,7 +401,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Ketersediaan aplikasi"
             title="Catat usaha Anda, langsung dari perangkat."
-            description="Kenali kemampuan aplikasi saat ini dan informasi kanal unduhannya."
+            description="Kenali kemampuan aplikasi saat ini dan tempat mengunduhnya."
             centered
           />
           <Box mt={45}>
@@ -432,7 +432,7 @@ export function HomePage() {
                   mt="xl"
                   rightSection={<IconArrowRight size={17} />}
                 >
-                  FAQ & Panduan lengkap
+                  Pertanyaan umum & Panduan lengkap
                 </Button>
               </Box>
             </Grid.Col>
@@ -465,7 +465,7 @@ export function HomePage() {
                 size="lg"
                 rightSection={<IconArrowRight size={18} />}
               >
-                Lihat Ketersediaan
+                Lihat Selengkapnya
               </Button>
             </Group>
           </Paper>

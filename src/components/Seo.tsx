@@ -9,7 +9,7 @@ interface PageSeo {
 }
 
 const defaultDescription =
-  'WarungKu adalah aplikasi kasir dan pencatatan keuangan warung untuk penjualan, pengeluaran, utang-piutang, laporan Excel, serta backup data.';
+  'WarungKu adalah aplikasi kasir dan pencatatan keuangan warung untuk penjualan, pengeluaran, utang-piutang, laporan Excel, serta cadangan data.';
 const socialImagePath = '/android-chrome-512x512.png';
 const socialImageAlt = 'Logo aplikasi WarungKu';
 
@@ -21,27 +21,27 @@ const pageSeo: Record<string, PageSeo> = {
   '/fitur': {
     title: 'Fitur Aplikasi Kasir WarungKu',
     description:
-      'Pelajari fitur WarungKu untuk kasir, pengeluaran, daftar menu, piutang pelanggan, utang modal, laporan Excel, riwayat transaksi, dan backup data.',
+      'Pelajari fitur WarungKu untuk kasir, pengeluaran, daftar menu, piutang pelanggan, utang modal, laporan Excel, riwayat transaksi, dan cadangan data.',
   },
   '/harga': {
     title: 'Ketersediaan dan Harga WarungKu',
     description:
-      'Lihat ketersediaan aplikasi, kemampuan yang sudah tersedia, penggunaan offline, dan informasi harga resmi WarungKu.',
+      'Lihat ketersediaan aplikasi, kemampuan yang sudah tersedia, penggunaan tanpa internet, dan informasi harga resmi WarungKu.',
   },
   '/panduan': {
     title: 'Panduan Penggunaan WarungKu',
     description:
-      'Panduan memakai Dashboard, Kasir, Pengeluaran, daftar menu, utang-piutang, laporan Excel, riwayat, backup, dan restore WarungKu.',
+      'Panduan membaca ringkasan penjualan serta memakai Kasir, Pengeluaran, daftar menu, utang-piutang, laporan Excel, riwayat, serta cara mencadangkan dan memulihkan data WarungKu.',
   },
   '/privasi': {
     title: 'Kebijakan Privasi WarungKu',
     description:
-      'Kebijakan privasi WarungKu mengenai penyimpanan data lokal, penggunaan offline, ekspor laporan, backup, restore, dan informasi Wi-Fi pada struk.',
+      'Kebijakan privasi WarungKu mengenai penyimpanan data di HP, penggunaan tanpa internet, penyimpanan laporan ke Excel, pencadangan dan pemulihan data, dan informasi Wi-Fi pada struk.',
   },
   '/syarat': {
     title: 'Syarat dan Ketentuan WarungKu',
     description:
-      'Syarat dan ketentuan penggunaan aplikasi WarungKu untuk pencatatan operasional dan keuangan usaha.',
+      'Syarat dan ketentuan penggunaan aplikasi WarungKu untuk pencatatan kegiatan dan keuangan warung.',
   },
 };
 

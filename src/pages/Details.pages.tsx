@@ -109,9 +109,9 @@ export function FeaturesPage() {
                         </Text>
                       </Box>
                       {feature.id === 'f-dashboard' && (
-                        <Box component="section" aria-label="Arti informasi Dashboard">
+                        <Box component="section" aria-label="Arti angka pada ringkasan penjualan">
                           <Text fw={700} size="sm" mb="md">
-                            Arti informasi Dashboard
+                            Arti angka pada ringkasan penjualan
                           </Text>
                           <Stack component="dl" gap="md" m={0}>
                             {dashboardMetrics.map((metric) => (
@@ -194,38 +194,36 @@ export function PricingPage() {
       status: <ComparisonValue text={coreFeatureSummary} available />,
     },
     {
-      label: 'Penggunaan utama offline',
+      label: 'Pencatatan tanpa internet',
       status: (
         <ComparisonValue
-          text="Data tersimpan lokal di perangkat; pencatatan berjalan offline."
+          text="Data tersimpan di HP Anda. Pencatatan dapat digunakan tanpa internet."
           available
         />
       ),
     },
     {
       label: 'Pembuatan akun',
-      status: (
-        <ComparisonValue text="Tidak perlu membuat akun untuk mencatat operasional warung." />
-      ),
+      status: <ComparisonValue text="Tidak perlu membuat akun untuk mencatat kegiatan warung." />,
     },
     {
-      label: 'Backup & restore melalui file JSON',
+      label: 'Cadangkan dan pulihkan data',
       status: (
         <ComparisonValue
-          text="Tersedia melalui Pengaturan. Restore mengganti data saat ini dengan isi cadangan setelah konfirmasi."
+          text="Tersedia melalui Pengaturan. Pemulihan mengganti data saat ini dengan isi cadangan setelah Anda mengonfirmasi."
           available
         />
       ),
     },
     {
-      label: 'Ekspor laporan ke Excel',
+      label: 'Simpan laporan ke Excel',
       status: <ComparisonValue text="Harian, mingguan, bulanan, dan tahunan." available />,
     },
     {
       label: 'Tampilkan Wi-Fi di struk',
       status: (
         <ComparisonValue
-          text="Nama jaringan (SSID) dan kata sandi dapat ditampilkan sesuai Pengaturan."
+          text="Nama Wi-Fi dan kata sandi dapat ditampilkan sesuai Pengaturan."
           available
         />
       ),
@@ -294,7 +292,7 @@ export function PricingPage() {
           </Box>
           <Box className={classes.readingWidth} mt={72}>
             <SectionHeading
-              eyebrow="FAQ"
+              eyebrow="Pertanyaan umum"
               title="Pertanyaan tentang penggunaan aplikasi."
               centered
             />
@@ -316,9 +314,9 @@ export function GuidesPage() {
         <Container size="lg">
           <SectionHeading
             page
-            eyebrow="Panduan & FAQ"
+            eyebrow="Panduan & Pertanyaan umum"
             title="Panduan penggunaan WarungKu."
-            description="Pelajari dashboard, kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, dan pengaturan data."
+            description="Pelajari ringkasan penjualan, kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, dan pengaturan data."
           />
         </Container>
       </section>
@@ -384,7 +382,7 @@ export function GuidesPage() {
 
             <Box mt={64}>
               <Divider mb="xl" />
-              <SectionHeading eyebrow="FAQ" title="Pertanyaan yang sering diajukan." />
+              <SectionHeading eyebrow="Pertanyaan umum" title="Pertanyaan yang sering diajukan." />
               <FaqAccordion />
             </Box>
           </div>

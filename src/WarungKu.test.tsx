@@ -93,7 +93,7 @@ describe('WarungKu pages', () => {
       expect(within(card).getByText('Tersedia')).toBeVisible();
     }
     for (const feature of [
-      /Dashboard/i,
+      /Ringkasan penjualan/i,
       /Kasir/i,
       /^Pengeluaran$/i,
       /Menu Warung/i,
@@ -104,7 +104,7 @@ describe('WarungKu pages', () => {
     ]) {
       expect(screen.getByRole('heading', { level: 2, name: feature })).toBeVisible();
     }
-    for (const feature of [/^Pre-order$/i, /^Open Bill$/i]) {
+    for (const feature of [/^Pesanan di muka$/i, /^Tagihan sementara$/i]) {
       const heading = screen.getByRole('heading', { level: 2, name: feature });
       const card = heading.closest('article');
 
@@ -121,21 +121,21 @@ describe('WarungKu pages', () => {
     expect(screen.getByRole('columnheader', { name: 'Kemampuan' })).toBeVisible();
     expect(screen.getByRole('columnheader', { name: 'Status saat ini' })).toBeVisible();
 
-    const backupRow = screen.getByRole('row', { name: /Backup & restore melalui file JSON/i });
+    const backupRow = screen.getByRole('row', { name: /Cadangkan dan pulihkan data/i });
     expect(within(backupRow).getByText(/Tersedia melalui Pengaturan/)).toBeVisible();
     expect(backupRow.textContent).toMatch(/mengganti data saat ini/i);
 
-    const exportRow = screen.getByRole('row', { name: /Ekspor laporan ke Excel/i });
+    const exportRow = screen.getByRole('row', { name: /Simpan laporan ke Excel/i });
     for (const period of [/harian/i, /mingguan/i, /bulanan/i, /tahunan/i]) {
       expect(exportRow.textContent).toMatch(period);
     }
 
-    const offlineRow = screen.getByRole('row', { name: /Penggunaan utama offline/i });
-    expect(offlineRow.textContent).toMatch(/tersimpan lokal/i);
+    const offlineRow = screen.getByRole('row', { name: /Pencatatan tanpa internet/i });
+    expect(offlineRow.textContent).toMatch(/tersimpan di HP/i);
     const accountRow = screen.getByRole('row', { name: /Pembuatan akun/i });
     expect(accountRow.textContent).toMatch(/Tidak perlu membuat akun/i);
     const wifiRow = screen.getByRole('row', { name: /Tampilkan Wi-Fi di struk/i });
-    expect(wifiRow.textContent).toMatch(/SSID/);
+    expect(wifiRow.textContent).toMatch(/Nama Wi-Fi/i);
     expect(wifiRow.textContent).toMatch(/kata sandi/i);
     const downloadRow = screen.getByRole('row', { name: /Tautan unduhan resmi Google Play/i });
     expect(downloadRow.textContent).toMatch(/belum tersedia/i);
@@ -162,28 +162,30 @@ describe('WarungKu interactions', () => {
     const user = userEvent.setup();
     renderPage('/panduan');
 
-    await user.click(screen.getByRole('button', { name: /Membaca laporan dan mengekspor Excel/i }));
+    await user.click(
+      screen.getByRole('button', { name: /Membaca dan menyimpan laporan ke Excel/i })
+    );
 
     const reportGuide = screen.getByRole('region', {
-      name: /Membaca laporan dan mengekspor Excel/i,
+      name: /Membaca dan menyimpan laporan ke Excel/i,
     });
     expect(reportGuide).toBeVisible();
     for (const period of [/harian/i, /mingguan/i, /bulanan/i, /tahunan/i, /Excel/i]) {
       expect(reportGuide.textContent).toMatch(period);
     }
 
-    await user.click(screen.getByRole('button', { name: /Membuat backup data/i }));
+    await user.click(screen.getByRole('button', { name: /Membuat cadangan data/i }));
 
-    const backupGuide = screen.getByRole('region', { name: /Membuat backup data/i });
+    const backupGuide = screen.getByRole('region', { name: /Membuat cadangan data/i });
     expect(backupGuide).toBeVisible();
     expect(backupGuide.textContent).toMatch(/Pengaturan/i);
     expect(backupGuide.textContent).not.toMatch(/pengembangan|dikembangkan|menyusul/i);
 
-    await user.click(screen.getByRole('button', { name: /Memulihkan data melalui Restore/i }));
+    await user.click(screen.getByRole('button', { name: /Memulihkan data dari cadangan/i }));
 
-    const restoreGuide = screen.getByRole('region', { name: /Memulihkan data melalui Restore/i });
+    const restoreGuide = screen.getByRole('region', { name: /Memulihkan data dari cadangan/i });
     expect(restoreGuide).toBeVisible();
-    expect(restoreGuide.textContent).toMatch(/backup/i);
+    expect(restoreGuide.textContent).toMatch(/cadangan/i);
     expect(restoreGuide.textContent).toMatch(/mengganti|menimpa/i);
     expect(restoreGuide.textContent).not.toMatch(/pengembangan|dikembangkan|menyusul/i);
   });
@@ -197,7 +199,7 @@ describe('WarungKu interactions', () => {
       throw new Error('The app preview must announce screen changes.');
     }
 
-    const summaryButton = screen.getByRole('button', { name: 'Dashboard' });
+    const summaryButton = screen.getByRole('button', { name: 'Ringkasan' });
     const cashierButton = screen.getByRole('button', { name: 'Kasir' });
     const expenseButton = screen.getByRole('button', { name: 'Pengeluaran' });
     const debtButton = screen.getByRole('button', { name: 'Utang-Piutang' });
@@ -207,7 +209,7 @@ describe('WarungKu interactions', () => {
       'Total saldo',
       'Penjualan hari ini',
       'Pembelian bahan',
-      'Pengeluaran operasional',
+      'Biaya menjalankan warung',
       'Sisa piutang pelanggan',
       'Transaksi terbaru',
     ]) {
@@ -226,7 +228,7 @@ describe('WarungKu interactions', () => {
     expect(expenseButton).toHaveAttribute('aria-pressed', 'true');
     expect(cashierButton).toHaveAttribute('aria-pressed', 'false');
     expect(within(preview).getByText('Pembelian bahan')).toBeVisible();
-    expect(within(preview).getByText('Biaya operasional')).toBeVisible();
+    expect(within(preview).getByText('Biaya menjalankan warung')).toBeVisible();
     expect(within(preview).queryByText('Detail transaksi #1042')).not.toBeInTheDocument();
 
     await user.click(debtButton);
@@ -236,7 +238,7 @@ describe('WarungKu interactions', () => {
     expect(within(preview).getByText('Piutang pelanggan')).toBeVisible();
     expect(within(preview).getByText('Utang modal')).toBeVisible();
     expect(within(preview).getByText('Bu Ratna')).toBeVisible();
-    expect(within(preview).queryByText('Biaya operasional')).not.toBeInTheDocument();
+    expect(within(preview).queryByText('Biaya menjalankan warung')).not.toBeInTheDocument();
   });
 
   it('explains that downloads are unavailable and links visitors to the guide', async () => {
@@ -273,7 +275,7 @@ describe('WarungKu interactions', () => {
     const answer = await screen.findByRole('region', {
       name: 'Apakah Warungku bisa digunakan tanpa internet?',
     });
-    expect(within(answer).getByText(/Ya\..*offline/)).toBeVisible();
+    expect(within(answer).getByText(/Ya\..*tanpa internet/)).toBeVisible();
 
     await user.click(question);
 

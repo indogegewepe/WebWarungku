@@ -24,7 +24,7 @@ const navigation = [
   { path: '/beranda', label: 'Beranda' },
   { path: '/fitur', label: 'Fitur' },
   { path: '/harga', label: 'Ketersediaan' },
-  { path: '/panduan', label: 'FAQ & Panduan' },
+  { path: '/panduan', label: 'Pertanyaan umum & Panduan' },
 ];
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
@@ -104,7 +104,7 @@ function SiteFooter() {
               </Anchor>
             ) : (
               <Text size="sm" className="footer-copy">
-                Kanal dukungan resmi sedang disiapkan.
+                Kontak bantuan sedang disiapkan.
               </Text>
             )}
             <Button
@@ -128,7 +128,7 @@ function SiteFooter() {
           <Group gap={7}>
             <IconShieldCheck size={15} />
             <Text size="xs" className="footer-copy">
-              Data operasional tersimpan di perangkat Anda.
+              Catatan usaha tersimpan di perangkat Anda.
             </Text>
           </Group>
         </Group>
