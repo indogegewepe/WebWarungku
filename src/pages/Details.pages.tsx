@@ -307,16 +307,11 @@ export function PricingPage() {
               Informasi harga resmi belum tersedia pada situs ini.
             </Text>
           </Box>
-          <Box className={classes.readingWidth} mt={72}>
-            <SectionHeading
-              eyebrow="Pertanyaan umum"
-              title="Pertanyaan tentang penggunaan aplikasi."
-              centered
-            />
-            <FaqAccordion />
-          </Box>
           <Group justify="center" mt={48}>
             <DownloadButton label="Lihat unduhan aplikasi" />
+            <Button component={Link} to="/panduan" variant="outline">
+              Baca pertanyaan umum
+            </Button>
           </Group>
         </Container>
       </section>

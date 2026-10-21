@@ -100,6 +100,17 @@ function SiteFooter() {
             <Text fw={700} size="sm">
               Mari terhubung
             </Text>
+            <Stack gap={4}>
+              <Text size="sm" className="footer-copy">
+                Bantuan & dukungan
+              </Text>
+              <Anchor
+                href={`tel:${siteConfig.supportPhone.replace(/[^+\d]/g, '')}`}
+                className="footer-link"
+              >
+                {siteConfig.supportPhone}
+              </Anchor>
+            </Stack>
             {siteConfig.contactEmail ? (
               <Anchor href={`mailto:${siteConfig.contactEmail}`} className="footer-link">
                 {siteConfig.contactEmail}

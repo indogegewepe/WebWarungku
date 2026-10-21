@@ -22,13 +22,25 @@ import { FeaturePreview, HeroPhone } from '../components/AppPreview';
 import {
   DownloadButton,
   EditionInformation,
-  FaqAccordion,
   Icon,
   PricingCards,
   SectionHeading,
   StatusBadge,
 } from '../components/WarungUI';
-import { appDefinition, homeFeatures, moreFeatures, offlineEditionNote } from '../data/content';
+import {
+  appDefinition,
+  formatRupiah,
+  homeFeatures,
+  moreFeatures,
+  offlineEditionNote,
+} from '../data/content';
+
+const saleExample = [
+  { name: 'Nasi ayam · porsi biasa', quantity: 2, price: 15000 },
+  { name: 'Nasi ayam · setengah porsi', quantity: 1, price: 10000 },
+  { name: 'Es teh', quantity: 3, price: 4000 },
+];
+const saleTotal = saleExample.reduce((total, item) => total + item.quantity * item.price, 0);
 
 const featureIcons = ['i-wallet', 'i-receipt', 'i-coin', 'i-chart'];
 const problems = [
@@ -310,6 +322,116 @@ export function HomePage() {
         </Container>
       </section>
 
+      <section className="section" aria-labelledby="sales-case-title">
+        <Container size="lg">
+          <Grid gap={{ base: 35, md: 68 }}>
+            <Grid.Col span={{ base: 12, md: 5 }}>
+              <Box>
+                <Text className="section-kicker">Studi kasus penjualan</Text>
+                <Title order={2} id="sales-case-title" mt="md">
+                  Satu pesanan, beda porsi. Tetap mudah dicatat.
+                </Title>
+                <Text c="dimmed" size="sm" lh={1.85} mt="lg">
+                  Tiga pelanggan memesan nasi ayam dan es teh. Salah satunya meminta setengah porsi.
+                  Begini contoh mencatat pesanan tersebut melalui Kasir Warungku.
+                </Text>
+                <Stack gap="xl" mt="xl">
+                  {[
+                    {
+                      title: 'Pilih menu dan jumlahnya',
+                      description:
+                        'Masukkan dua nasi ayam porsi biasa, satu setengah porsi, dan tiga es teh.',
+                    },
+                    {
+                      title: 'Sesuaikan harga per item',
+                      description:
+                        'Isi harga setengah porsi menjadi Rp10.000 secara manual. Pilihan porsi tidak otomatis mengubah harga.',
+                    },
+                    {
+                      title: 'Simpan dan periksa kembali',
+                      description:
+                        'Simpan transaksi dengan metode pembayaran yang dipilih. Buka Riwayat untuk melihat detailnya atau membagikan nota PNG.',
+                    },
+                  ].map((step, index) => (
+                    <Group key={step.title} align="flex-start" wrap="nowrap" gap="md">
+                      <ThemeIcon size={32} radius="xl" variant="light">
+                        {index + 1}
+                      </ThemeIcon>
+                      <Box>
+                        <Text fw={700} size="sm">
+                          {step.title}
+                        </Text>
+                        <Text size="sm" c="dimmed" lh={1.8} mt={4}>
+                          {step.description}
+                        </Text>
+                      </Box>
+                    </Group>
+                  ))}
+                </Stack>
+                <Button
+                  component={Link}
+                  to="/fitur"
+                  variant="outline"
+                  mt="xl"
+                  rightSection={<IconArrowRight size={17} />}
+                >
+                  Lihat fitur kasir
+                </Button>
+              </Box>
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, md: 7 }}>
+              <Paper
+                withBorder
+                radius="lg"
+                p={{ base: 24, sm: 40 }}
+                bg="#fffaf0"
+                data-scroll-reveal
+              >
+                <Group justify="space-between" gap="sm">
+                  <Text className="section-kicker">Contoh transaksi</Text>
+                  <Badge variant="light">Simulasi</Badge>
+                </Group>
+                <Title order={3} mt="lg">
+                  Pesanan makan siang
+                </Title>
+                <Text size="sm" c="dimmed" mt={8}>
+                  Pembayaran tunai · 3 pelanggan
+                </Text>
+                <Divider my="xl" />
+                <Stack gap="xl">
+                  {saleExample.map((item) => (
+                    <Group key={item.name} justify="space-between" align="flex-start" wrap="nowrap">
+                      <Box>
+                        <Text fw={600} size="sm">
+                          {item.name}
+                        </Text>
+                        <Text size="xs" c="dimmed" mt={5}>
+                          {item.quantity} × {formatRupiah(item.price)}
+                        </Text>
+                      </Box>
+                      <Text fw={700} size="sm" style={{ whiteSpace: 'nowrap' }}>
+                        {formatRupiah(item.quantity * item.price)}
+                      </Text>
+                    </Group>
+                  ))}
+                </Stack>
+                <Divider my="xl" variant="dashed" />
+                <Group justify="space-between">
+                  <Text fw={700}>Total penjualan</Text>
+                  <Text fw={800} size="xl">
+                    {formatRupiah(saleTotal)}
+                  </Text>
+                </Group>
+                <Text size="xs" c="dimmed" lh={1.8} mt="xl">
+                  Ilustrasi penggunaan dengan harga contoh. Sesuaikan menu, porsi, dan harga dengan
+                  penjualan di warung Anda.
+                </Text>
+              </Paper>
+            </Grid.Col>
+          </Grid>
+        </Container>
+      </section>
+
       <section className="section section-alt">
         <Container size="lg">
           <SectionHeading
@@ -419,34 +541,6 @@ export function HomePage() {
               Lihat informasi ketersediaan
             </Anchor>
           </Text>
-        </Container>
-      </section>
-
-      <section className="section">
-        <Container size="lg">
-          <Grid gap={{ base: 35, md: 68 }}>
-            <Grid.Col span={{ base: 12, md: 5 }}>
-              <Box className="faq-aside">
-                <SectionHeading
-                  eyebrow="Tanya WarungKu"
-                  title="Masih ada yang ingin ditanyakan?"
-                  description="Beberapa jawaban untuk membantu Anda mengenal WarungKu lebih dekat."
-                />
-                <Button
-                  component={Link}
-                  to="/panduan"
-                  variant="outline"
-                  mt="xl"
-                  rightSection={<IconArrowRight size={17} />}
-                >
-                  Pertanyaan umum & Panduan lengkap
-                </Button>
-              </Box>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, md: 7 }}>
-              <FaqAccordion />
-            </Grid.Col>
-          </Grid>
         </Container>
       </section>
 
