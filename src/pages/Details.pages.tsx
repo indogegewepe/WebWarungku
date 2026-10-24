@@ -130,7 +130,14 @@ export function FeaturesPage() {
                                 <Text component="dt" fw={600} size="sm">
                                   {metric.label}
                                 </Text>
-                                <Text component="dd" c="dimmed" size="sm" lh={1.8} m={0}>
+                                <Text
+                                  component="dd"
+                                  c="dimmed"
+                                  size="sm"
+                                  lh={1.8}
+                                  m={0}
+                                  style={{ whiteSpace: 'pre-line' }}
+                                >
                                   {metric.description}
                                 </Text>
                               </Box>
