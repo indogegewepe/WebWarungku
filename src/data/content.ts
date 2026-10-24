@@ -614,7 +614,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         paragraphs: [
           "Catatan usaha utama disimpan di HP Anda. Pencatatan usaha dapat digunakan tanpa internet. Situs web ini menyediakan informasi aplikasi dan tidak membaca data keuangan warung Anda dari jarak jauh. Pengembang tidak memiliki akses ke data transaksi Anda.",
           offlineEditionNote,
-          "Edisi Gratis menggunakan layanan iklan Google yang membutuhkan internet; Pro tidak menampilkan iklan. Pemrosesan data layanan iklan mengikuti Kebijakan Privasi Google (https://policies.google.com/privacy). Rincian layanan iklan perlu dilengkapi dan ditinjau sebelum draf ini difinalkan.",
+          "Edisi Gratis menggunakan layanan iklan Google yang membutuhkan internet; Pro tidak menampilkan iklan. Pemrosesan data layanan iklan mengikuti Kebijakan Privasi Google (https://policies.google.com/privacy).",
         ],
       },
       {
