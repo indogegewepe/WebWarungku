@@ -591,7 +591,7 @@ export const guides: Guide[] = [
 export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
   privacy: {
     title: "Kebijakan Privasi.",
-    description: "Terakhir diperbarui: 10 Oktober 2026.",
+    description: "Terakhir diperbarui: 24 Oktober 2026.",
     notice:
       "Catatan pengembang: dokumen ini adalah draf yang perlu ditinjau dan dilengkapi, terutama bagian bertanda kurung siku, sebelum situs dipublikasikan. Jangan menyatakan kepatuhan hukum apa pun sebelum diverifikasi.",
     sections: [
