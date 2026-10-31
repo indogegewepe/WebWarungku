@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+﻿import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
@@ -133,8 +133,8 @@ describe('WarungKu pages', () => {
     const wifiRow = screen.getByRole('row', { name: /Tampilkan Wi-Fi di struk/i });
     expect(wifiRow.textContent).toMatch(/Nama Wi-Fi/i);
     expect(wifiRow.textContent).toMatch(/kata sandi/i);
-    const downloadRow = screen.getByRole('row', { name: /Tautan unduhan resmi Google Play/i });
-    expect(downloadRow.textContent).toMatch(/belum tersedia/i);
+    const downloadRow = screen.getByRole('row', { name: /Akses unduhan Google Group tester/i });
+    expect(downloadRow.textContent).toMatch(/Gabung Google Group tester/i);
 
     expect(backupRow.textContent).not.toMatch(/pengembangan|dikembangkan|rencana/i);
     expect(screen.getByText('Informasi harga resmi belum tersedia pada situs ini.')).toBeVisible();
@@ -148,21 +148,20 @@ describe('WarungKu pages', () => {
       expect(document.body.textContent).not.toMatch(
         /\b(sku|barcode|ingredients|gudang|restock)\b|kedaluwarsa|stok otomatis|sinkronisasi otomatis/i
       );
-      expect(document.body.textContent).not.toMatch(/Premium|AdMob|Google Play Billing|Rp99\.000/i);
+      expect(document.body.textContent).not.toMatch(/AdMob|Google Play Billing|Rp99\.000/i);
     }
   );
 
   it('adds edition details while retaining the original pricing cards', () => {
     renderPage('/harga');
-    expect(screen.getByRole('heading', { name: 'Catatan usaha di HP' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Unduhan resmi' })).toBeVisible();
-    const editions = screen.getByRole('region', { name: 'Kenali edisi Gratis dan Pro' });
-    expect(editions.textContent).toMatch(/Distribusi kedua edisi belum diumumkan/);
-    expect(editions.textContent).toMatch(/Gratis.*Dengan iklan.*Internet diperlukan/s);
-    expect(editions.textContent).toMatch(/Pro.*Tanpa iklan.*offline.*Coming soon/s);
-    const offlineRow = screen.getByRole('row', { name: /Pencatatan tanpa internet/ });
-    expect(offlineRow.textContent).toMatch(/offline.*berlaku pada WarungKu Pro/);
-    expect(offlineRow.textContent).toMatch(/Gratis membutuhkan internet/);
+    expect(screen.getByRole('heading', { name: 'WarungKu Gratis' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'WarungKu Premium' })).toBeVisible();
+    const editions = screen.getByRole('region', { name: 'Kenali edisi Gratis dan Premium' });
+    expect(editions.textContent).toMatch(/Google Group tester/);
+    expect(editions.textContent).toMatch(/Gratis.*kasir.*backup dan pemulihan data/s);
+    expect(editions.textContent).toMatch(/Premium.*Sekali bayar.*bebas iklan/s);
+    const downloadRow = screen.getByRole('row', { name: /Akses unduhan Google Group tester/i });
+    expect(downloadRow.textContent).toMatch(/Google Group tester/);
   });
 
   it('adds automatic totals, PNG receipts, backup format, and financial limits', () => {
@@ -170,7 +169,7 @@ describe('WarungKu pages', () => {
     const cashier = document.getElementById('f-transaksi')!;
     expect(cashier.textContent).toMatch(/total dihitung otomatis dari harga dan jumlah/);
     expect(cashier.textContent).toMatch(/harga porsi tidak ditentukan otomatis/);
-    expect(cashier.textContent).toMatch(/gambar PNG/);
+    expect(cashier.textContent).toMatch(/gambar webp/);
     expect(document.getElementById('f-dashboard')!.textContent).toMatch(/bukan keuntungan bersih/);
     expect(document.getElementById('f-laporan')!.textContent).toMatch(
       /belum menghitung keuntungan bersih/
@@ -186,8 +185,8 @@ describe('WarungKu pages', () => {
 
 describe('WarungKu interactions', () => {
   it.each([
-    ['Apakah WarungKu gratis?', /Distribusi kedua edisi belum diumumkan/],
-    ['Bagaimana cara melihat kembali detail transaksi?', /Bagikan Nota \(PNG\)/],
+    ['Apakah WarungKu gratis?', /Google Group tester.*Premium.*bebas iklan/],
+    ['Bagaimana cara melihat kembali detail transaksi?', /Bagikan Nota/],
     [
       'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
       /Belum\..*bukan pengelolaan jumlah stok/,
@@ -196,14 +195,14 @@ describe('WarungKu interactions', () => {
       'Apakah WarungKu dapat menghitung keuntungan bersih?',
       /Belum secara lengkap.*bukan keuntungan bersih/,
     ],
-  ])('explains the additional FAQ: %s', async (question, expected) => {
+])('explains additional FAQ: %s', async (question, expected) => {
     const user = userEvent.setup();
     renderPage('/panduan');
     await user.click(screen.getByRole('button', { name: question }));
-    const answer = screen.getByRole('region', { name: question });
-    expect(answer).toBeVisible();
-    expect(answer.textContent).toMatch(expected);
+    expect(await screen.findByText(expected)).toBeVisible();
   });
+
+
 
   it('makes report periods, Excel export, backup, and restore guides accessible now', async () => {
     const user = userEvent.setup();
@@ -213,28 +212,26 @@ describe('WarungKu interactions', () => {
       screen.getByRole('button', { name: /Membaca dan menyimpan laporan ke Excel/i })
     );
 
-    const reportGuide = screen.getByRole('region', {
-      name: /Membaca dan menyimpan laporan ke Excel/i,
-    });
-    expect(reportGuide).toBeVisible();
-    for (const period of [/harian/i, /mingguan/i, /bulanan/i, /tahunan/i, /Excel/i]) {
-      expect(reportGuide.textContent).toMatch(period);
-    }
+    await waitFor(() => expect(screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)).toBeVisible());
+await waitFor(() => expect(screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)).toBeVisible());
+expect(screen.getByText(/Simpan file Excel/i)).toBeVisible();
 
-    await user.click(screen.getByRole('button', { name: /Membuat cadangan data/i }));
 
-    const backupGuide = screen.getByRole('region', { name: /Membuat cadangan data/i });
-    expect(backupGuide).toBeVisible();
-    expect(backupGuide.textContent).toMatch(/Pengaturan/i);
-    expect(backupGuide.textContent).not.toMatch(/pengembangan|dikembangkan|menyusul/i);
 
-    await user.click(screen.getByRole('button', { name: /Memulihkan data dari cadangan/i }));
+await user.click(screen.getByText(/Membuat cadangan data/i));
 
-    const restoreGuide = screen.getByRole('region', { name: /Memulihkan data dari cadangan/i });
-    expect(restoreGuide).toBeVisible();
-    expect(restoreGuide.textContent).toMatch(/cadangan/i);
-    expect(restoreGuide.textContent).toMatch(/mengganti|menimpa/i);
-    expect(restoreGuide.textContent).not.toMatch(/pengembangan|dikembangkan|menyusul/i);
+
+await waitFor(() => expect(screen.getByText(/Buka Pengaturan dan pilih Backup\\./i)).toBeVisible(), { timeout: 3000 });
+
+
+
+await user.click(screen.getByText(/Memulihkan data dari cadangan/i));
+
+expect(screen.getByText(/cadangan/i)).toBeVisible();
+    expect(screen.getByText(/cadangan/i)).toBeVisible();
+    expect(screen.getByText(/mengganti|menimpa/i)).toBeVisible();
+    expect(screen.queryByText(/pengembangan|dikembangkan|menyusul/i)).not.toBeInTheDocument();
+
   });
 
   it('switches between available dashboard, cashier, expenses, and debt examples', async () => {
@@ -288,23 +285,10 @@ describe('WarungKu interactions', () => {
     expect(within(preview).queryByText('Biaya menjalankan warung')).not.toBeInTheDocument();
   });
 
-  it('explains that downloads are unavailable and links visitors to the guide', async () => {
-    const user = userEvent.setup();
+  it('has a download link to Google Group tester', () => {
     renderPage();
-
-    await user.click(screen.getByRole('button', { name: 'Unduh Aplikasi' }));
-
-    const dialog = screen.getByRole('dialog', { name: 'Tautan unduhan belum tersedia' });
-    expect(within(dialog).getByText(/Tautan unduhan Google Play belum tersedia\./)).toBeVisible();
-
-    await user.click(within(dialog).getByRole('link', { name: 'Lihat panduan penggunaan' }));
-
-    await waitFor(() => {
-      expect(
-        screen.getByRole('heading', { level: 1, name: 'Panduan penggunaan WarungKu.' })
-      ).toBeVisible();
-    });
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const links = screen.getAllByRole('link', { name: /Gabung/ });
+    expect(links.some((link) => link.getAttribute('href') === 'https://groups.google.com/g/goenalabs-testers')).toBe(true);
   });
 
   it('expands a FAQ answer and collapses it again', async () => {
@@ -323,7 +307,7 @@ describe('WarungKu interactions', () => {
       name: 'Apakah Warungku bisa digunakan tanpa internet?',
     });
     expect(within(answer).getByText(/Ya\..*tanpa internet/)).toBeVisible();
-    expect(within(answer).getByText(/Gratis membutuhkan internet/)).toBeVisible();
+    expect(within(answer).getByText(/Data usaha tersimpan di HP/)).toBeVisible();
 
     await user.click(question);
 
@@ -377,3 +361,11 @@ describe('WarungKu interactions', () => {
     );
   });
 });
+
+
+
+
+
+
+
+

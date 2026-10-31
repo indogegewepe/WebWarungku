@@ -158,7 +158,7 @@ export function FeaturesPage() {
                         </List>
                       </Box>
                       <Group mt="xs">
-                        <DownloadButton label="Unduh WarungKu" variant="outline" size="sm" />
+                        <DownloadButton label="Gabung tester" variant="outline" size="sm" />
                       </Group>
                     </Stack>
                   </Grid.Col>
@@ -252,13 +252,13 @@ export function PricingPage() {
       ),
     },
     {
-      label: 'Tautan unduhan resmi Google Play',
+      label: 'Akses unduhan Google Group tester',
       status: (
         <ComparisonValue
           text={
             siteConfig.playStoreUrl
-              ? 'Tautan unduhan resmi tersedia.'
-              : 'Tautan unduhan resmi belum tersedia pada situs ini.'
+              ? 'Gabung Google Group tester untuk mendapatkan akses unduhan.'
+              : 'Akses Google Group tester belum tersedia pada situs ini.'
           }
           available={Boolean(siteConfig.playStoreUrl)}
         />
@@ -315,7 +315,7 @@ export function PricingPage() {
             </Text>
           </Box>
           <Group justify="center" mt={48}>
-            <DownloadButton label="Lihat unduhan aplikasi" />
+            <DownloadButton label="Gabung tester" />
             <Button component={Link} to="/panduan" variant="outline">
               Baca pertanyaan umum
             </Button>

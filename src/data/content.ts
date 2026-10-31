@@ -64,7 +64,7 @@ export interface LegalDocument {
 
 // Empty values mean the corresponding public destination is not yet available.
 export const siteConfig: SiteConfig = {
-  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.geona.warungku.free',
+  playStoreUrl: 'https://groups.google.com/g/goenalabs-testers',
   premiumPrice: 99000,
   premiumPriceFinal: false,
   contactEmail: 'bagasuwaidha007@gmail.com',
@@ -86,23 +86,41 @@ export const coreFeatureSummary =
   'Kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, serta pencadangan dan pemulihan data.';
 
 export const offlineEditionNote =
-  '*Fitur inti offline tersedia pada WarungKu Pro. Versi Gratis membutuhkan koneksi internet untuk fitur operasional.';
+  'Data usaha tersimpan di HP dan fitur utama dapat digunakan tanpa internet.';
 
 export const editionInformation = {
-  title: 'Kenali edisi Gratis dan Pro',
+  title: 'Kenali edisi Gratis dan Premium',
   availability:
-    'Distribusi kedua edisi belum diumumkan. Edisi Gratis sedang disiapkan; harga Pro dan model pembayarannya belum diumumkan. Tautan unduhan resmi belum dicantumkan.',
+    'Gabung Google Group tester untuk mendapatkan akses unduhan dan mengikuti pengembangan WarungKu.',
   editions: [
     {
       name: 'WarungKu Gratis',
       description:
-        'Dengan iklan. Internet diperlukan untuk fitur operasional; catatan usaha tetap tersimpan di HP.',
+        'Semua kebutuhan dasar usaha dalam satu aplikasi: kasir, menu, pencatatan keuangan, transaksi, laporan, penyimpanan lokal, serta backup dan pemulihan data.',
     },
     {
-      name: 'WarungKu Pro',
+      name: 'WarungKu Premium',
       description:
-        'Tanpa iklan. Fitur inti dapat digunakan offline; catatan usaha tetap tersimpan di HP. Tata letak struk khusus Pro masih Coming soon.',
+        'Sekali bayar, gunakan selamanya*. Semua fitur Gratis dengan pengalaman lebih nyaman, bebas iklan, lebih bersih, dan mendukung pengembangan WarungKu.',
     },
+  ],
+};
+
+export const editionFeatures = {
+  gratis: [
+    'Kasir dan pencatatan penjualan cepat',
+    'Manajemen menu dan harga fleksibel',
+    'Pencatatan pemasukan dan pengeluaran',
+    'Riwayat transaksi dan struk digital',
+    'Laporan penjualan dan keuangan',
+    'Penyimpanan data lokal di HP',
+    'Backup dan pemulihan data',
+  ],
+  premium: [
+    'Seluruh fitur versi Gratis',
+    'Bebas iklan sepenuhnya',
+    'Pengalaman penggunaan lebih bersih',
+    'Mendukung pengembangan WarungKu',
   ],
 };
 
@@ -128,7 +146,7 @@ export const faqSupplements: Record<string, string> = {
 export const guideSupplements: Record<string, string> = {
   'Mencatat penjualan melalui Kasir': featureSupplements['f-transaksi'],
   'Membuat cadangan data':
-    'File cadangan menggunakan format JSON dan dibuat secara manual, tanpa sinkronisasi cloud otomatis.',
+    'File cadangan simpan kemanapun yang kamu mau',
 };
 
 export const dashboardMetrics: { label: string; description: string }[] = [
@@ -212,9 +230,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Bagaimana cara mendapatkan aplikasi Warungku?',
-    a: siteConfig.playStoreUrl
-      ? 'Gunakan tombol unduh pada situs ini untuk membuka halaman unduhan resmi Warungku.'
-      : 'Tautan unduhan resmi belum tersedia pada situs ini. Tombol unduh akan menampilkan pemberitahuan sampai tautannya ditambahkan.',
+    a: 'Gabung Google Group tester melalui tombol unduh pada situs ini untuk mendapatkan akses WarungKu.',
   },
   {
     q: 'Bagaimana cara menghubungi pengembang?',
@@ -224,7 +240,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Apakah WarungKu gratis?',
-    a: `${editionInformation.availability} Gratis dirancang dengan iklan dan membutuhkan internet untuk fitur operasional. Pro tanpa iklan dan mendukung offline.`,
+    a: `${editionInformation.availability} WarungKu Gratis menyediakan kebutuhan dasar usaha. WarungKu Premium menambahkan pengalaman bebas iklan dan lebih bersih.`,
   },
   {
     q: 'Bagaimana cara melihat kembali detail transaksi?',
@@ -610,7 +626,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         paragraphs: [
           'Catatan usaha utama disimpan di HP Anda. Pencatatan usaha dapat digunakan tanpa internet. Situs web ini menyediakan informasi aplikasi dan tidak membaca data keuangan warung Anda dari jarak jauh. Pengembang tidak memiliki akses ke data transaksi Anda.',
           offlineEditionNote,
-          'Edisi Gratis menggunakan layanan iklan Google yang membutuhkan internet; Pro tidak menampilkan iklan. Pemrosesan data layanan iklan mengikuti Kebijakan Privasi Google (https://policies.google.com/privacy).',
+          'Versi Premium bebas iklan sepenuhnya dan mendukung pengalaman penggunaan yang lebih bersih.',
         ],
       },
       {
