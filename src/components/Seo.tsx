@@ -15,7 +15,7 @@ const socialImageAlt = 'Logo aplikasi WarungKu';
 
 const pageSeo: Record<string, PageSeo> = {
   '/': {
-    title: 'WarungKu — Aplikasi Kasir dan Keuangan Warung',
+    title: 'WarungKu: Aplikasi Kasir dan Keuangan Warung',
     description: defaultDescription,
   },
   '/fitur': {
@@ -74,7 +74,7 @@ export function Seo() {
   useEffect(() => {
     const normalizedPath = pathname !== '/' ? pathname.replace(/\/$/, '') : '/';
     const seo = pageSeo[normalizedPath] ?? {
-      title: 'Halaman tidak ditemukan — WarungKu',
+      title: 'Halaman tidak ditemukan: WarungKu',
       description: defaultDescription,
       noIndex: true,
     };

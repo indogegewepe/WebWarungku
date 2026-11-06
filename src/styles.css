@@ -57,6 +57,18 @@ a {
   gap: 10px;
   color: var(--ink);
   flex-shrink: 0;
+  min-height: 44px;
+}
+
+.brand-logo {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.mantine-Button-root,
+.mantine-Burger-root {
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .brand-name {
@@ -74,6 +86,9 @@ a {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border-radius: 8px;
   padding: 10px 14px;
   color: var(--muted);
@@ -173,6 +188,7 @@ a {
 
 .text-link {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
@@ -183,15 +199,6 @@ a {
 
 .hero {
   padding: 70px 0 56px;
-}
-
-.hero-badge {
-  width: fit-content;
-  padding-inline: 15px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: none;
 }
 
 .hero-tagline {
@@ -249,7 +256,7 @@ a {
   font-size: 9px;
   letter-spacing: 0.18em;
   font-weight: 700;
-  color: #897462;
+  color: #756155;
 }
 
 .phone-frame {
@@ -411,6 +418,8 @@ a {
 
 .screen-choice {
   display: flex;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
   gap: 5px;
   padding: 8px 9px;
@@ -428,6 +437,15 @@ a {
   background: var(--brand);
   color: white;
   border-color: var(--brand);
+}
+
+.screen-choice:hover:not(.selected) {
+  background: #faecdf;
+  border-color: var(--brand);
+}
+
+.screen-choice:active {
+  transform: translateY(1px);
 }
 
 .intro-strip {
@@ -483,7 +501,7 @@ a {
   flex-shrink: 0;
   margin-top: 1px;
   font-size: 13px;
-  color: #b79171;
+  color: #786960;
   font-weight: 800;
 }
 
@@ -572,7 +590,7 @@ a {
   font-family: Fraunces, Georgia, serif;
   font-size: 40px;
   line-height: 1;
-  color: #c8b29d;
+  color: #786960;
 }
 
 .privacy-card {
@@ -678,6 +696,9 @@ a {
 }
 
 .footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 12px;
   color: var(--muted);
 }

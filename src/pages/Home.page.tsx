@@ -105,15 +105,6 @@ export function HomePage() {
           <Grid gap={{ base: 48, md: 64 }} align="center">
             <Grid.Col span={{ base: 12, md: 6 }}>
               <Stack gap={25} className="hero-copy">
-                <Badge
-                  variant="light"
-                  radius="xl"
-                  size="lg"
-                  leftSection={<Icon name="i-store" size={15} />}
-                  className="hero-badge"
-                >
-                  Teman usaha Anda
-                </Badge>
                 <Box>
                   <Text className="hero-tagline">Warung lebih tertata. Usaha lebih terpantau.</Text>
                   <Title order={1} className="hero-title">
@@ -537,7 +528,7 @@ export function HomePage() {
             <EditionInformation />
           </Box>
           <Text ta="center" size="xs" c="dimmed" mt={23}>
-            <Anchor component={Link} to="/harga" size="xs">
+            <Anchor component={Link} to="/harga" size="xs" className="text-link">
               Lihat informasi ketersediaan
             </Anchor>
           </Text>
@@ -566,7 +557,7 @@ export function HomePage() {
                 size="lg"
                 rightSection={<IconArrowRight size={18} />}
               >
-                Lihat Selengkapnya
+                Lihat ketersediaan aplikasi
               </Button>
             </Group>
           </Paper>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { IconArrowUpRight, IconBuildingStore, IconShieldCheck } from '@tabler/icons-react';
+import { IconArrowUpRight, IconShieldCheck } from '@tabler/icons-react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Anchor,
@@ -13,7 +13,6 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  ThemeIcon,
   Transition,
 } from '@mantine/core';
 import { useDisclosure, useHotkeys, useReducedMotion } from '@mantine/hooks';
@@ -35,11 +34,9 @@ export function Brand({ footer = false }: { footer?: boolean }) {
       to="/"
       className={`brand${footer ? ' footer-brand' : ''}`}
       underline="never"
-      aria-label="WarungKu — kembali ke beranda"
+      aria-label="WarungKu, kembali ke beranda"
     >
-      <ThemeIcon size={37} radius={12} variant="filled">
-        <IconBuildingStore size={23} stroke={1.7} />
-      </ThemeIcon>
+      <img src="/logo_round.png" alt="" width={40} height={40} className="brand-logo" />
       <Text component="span" className="brand-name">
         Warung<span>Ku</span>
         <span className="brand-dot">.</span>

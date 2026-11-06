@@ -39,6 +39,8 @@ export interface Feature {
   status: FeatureStatus;
   vg?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   problem: string;
   steps: string[];
 }
@@ -326,6 +328,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'dashboard',
     image: '/asset/Dashboard.webp',
+    imageWidth: 1080,
+    imageHeight: 2284,
     problem:
       'Ringkasan penjualan dan keuangan membantu pemilik warung memeriksa aktivitas usaha tanpa membuka setiap catatan satu per satu.',
     steps: [
@@ -342,6 +346,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'receipt',
     image: '/asset/Kasir.webp',
+    imageWidth: 1080,
+    imageHeight: 2291,
     problem:
       'Penjualan yang dicatat saat transaksi berlangsung lebih mudah diperiksa kembali. Kasir dapat mengubah harga jual sesuai pesanan yang sedang dilayani.',
     steps: [
@@ -358,6 +364,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'expense',
     image: '/asset/Pengeluaran.webp',
+    imageWidth: 1080,
+    imageHeight: 1314,
     problem:
       'Pembelian bahan dan biaya menjalankan warung perlu dicatat agar pengeluaran usaha dapat ditelusuri melalui riwayatnya.',
     steps: [
@@ -373,6 +381,8 @@ export const features: Feature[] = [
     name: 'Kelola daftar menu warung',
     status: 'tersedia',
     image: '/asset/Daftar%20Menu.webp',
+    imageWidth: 1080,
+    imageHeight: 2297,
     problem:
       'Daftar menu atau produk yang tertata menjadi pilihan saat melayani penjualan dan membantu kasir memilih menu yang benar.',
     steps: [
@@ -389,6 +399,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'debt',
     image: '/asset/Hutang.webp',
+    imageWidth: 1080,
+    imageHeight: 1371,
     problem:
       'Piutang pelanggan adalah tagihan warung kepada pelanggan. Utang modal pada aplikasi adalah pembayaran pembelian bahan yang masih harus dilunasi kepada pemasok. Catatan yang terpisah membantu pemilik usaha memahami keduanya.',
     steps: [
@@ -405,6 +417,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'chart',
     image: '/asset/Laporan.webp',
+    imageWidth: 1080,
+    imageHeight: 1849,
     problem:
       'Laporan membantu pemilik warung meninjau penjualan dan pencatatan keuangan berdasarkan rentang waktu, lalu menyimpan laporannya agar dapat diperiksa kembali.',
     steps: [
@@ -421,6 +435,8 @@ export const features: Feature[] = [
     status: 'tersedia',
     vg: 'receipt',
     image: '/asset/History.webp',
+    imageWidth: 1080,
+    imageHeight: 1933,
     problem:
       'Catatan yang sudah tersimpan perlu mudah ditemukan saat pemilik warung ingin memeriksa aktivitas usaha atau membagikan informasi penjualan kepada pelanggan.',
     steps: [
@@ -436,6 +452,8 @@ export const features: Feature[] = [
     name: 'Pengaturan',
     status: 'tersedia',
     image: '/asset/Setting.webp',
+    imageWidth: 1080,
+    imageHeight: 2285,
     problem:
       'Pengaturan membantu Anda membuat salinan data, memulihkan catatan usaha, dan mengatur informasi Wi-Fi yang ingin ditampilkan pada struk pelanggan.',
     steps: [
@@ -668,7 +686,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
       {
         title: '9. Kontak',
         paragraphs: [
-          `Pertanyaan mengenai kebijakan ini dapat diajukan ke: ${siteConfig.contactEmail || '[email kontak pengembang — akan diisi melalui konfigurasi situs]'}.`,
+          `Pertanyaan mengenai kebijakan ini dapat diajukan ke: ${siteConfig.contactEmail || '[email kontak pengembang, akan diisi melalui konfigurasi situs]'}.`,
         ],
       },
     ],

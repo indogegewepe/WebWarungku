@@ -168,6 +168,9 @@ export function FeaturesPage() {
                         <Image
                           src={feature.image}
                           alt={`Tampilan ${feature.name}`}
+                          width={feature.imageWidth}
+                          height={feature.imageHeight}
+                          style={{ aspectRatio: `${feature.imageWidth} / ${feature.imageHeight}` }}
                           className={classes.featureImage}
                           loading="lazy"
                         />
@@ -503,10 +506,15 @@ function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
             ))}
             <Divider />
             <Group justify="space-between" gap="md">
-              <Anchor component={Link} to="/" size="sm">
+              <Anchor component={Link} to="/" size="sm" className="text-link">
                 Kembali ke beranda
               </Anchor>
-              <Anchor component={Link} to={type === 'privacy' ? '/syarat' : '/privasi'} size="sm">
+              <Anchor
+                component={Link}
+                to={type === 'privacy' ? '/syarat' : '/privasi'}
+                size="sm"
+                className="text-link"
+              >
                 {type === 'privacy' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi'}
               </Anchor>
             </Group>
