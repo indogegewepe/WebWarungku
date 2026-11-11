@@ -57,7 +57,15 @@ function SiteFooter() {
             </Text>
             <Text size="xs" className="footer-copy">
               Dikembangkan oleh{' '}
-              {siteConfig.developerName || 'tim independen untuk pelaku usaha mikro Indonesia'}.
+              <Anchor
+                href={siteConfig.developerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                underline="hover"
+              >
+                {siteConfig.developerName || 'tim independen untuk pelaku usaha mikro Indonesia'}
+              </Anchor>
+              .
             </Text>
           </Stack>
           <Stack gap={14}>

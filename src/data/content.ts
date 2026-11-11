@@ -1,4 +1,4 @@
-﻿export interface SiteConfig {
+export interface SiteConfig {
   playStoreUrl: string;
   premiumPrice: number;
   premiumPriceFinal: boolean;
@@ -6,6 +6,7 @@
   supportPhone: string;
   siteUrl: string;
   developerName: string;
+  developerUrl: string;
 }
 
 export type FeatureStatus = 'tersedia' | 'kembang';
@@ -73,6 +74,7 @@ export const siteConfig: SiteConfig = {
   supportPhone: '+62 896-1699-2877',
   siteUrl: 'https://warungku.bagasuwaidha.my.id/',
   developerName: 'Bagas Uwaidha',
+  developerUrl: 'https://bagasuwaidha.my.id',
 };
 
 export function formatRupiah(value: number): string {
@@ -147,8 +149,7 @@ export const faqSupplements: Record<string, string> = {
 
 export const guideSupplements: Record<string, string> = {
   'Mencatat penjualan melalui Kasir': featureSupplements['f-transaksi'],
-  'Membuat cadangan data':
-    'File cadangan simpan kemanapun yang kamu mau',
+  'Membuat cadangan data': 'File cadangan simpan kemanapun yang kamu mau',
 };
 
 export const dashboardMetrics: { label: string; description: string }[] = [

@@ -41,6 +41,14 @@ describe('WarungKu pages', () => {
     ).toBeVisible();
   });
 
+  it('links to the developer website from the footer', () => {
+    renderPage('/');
+    expect(screen.getByRole('link', { name: 'Bagas Uwaidha' })).toHaveAttribute(
+      'href',
+      'https://bagasuwaidha.my.id'
+    );
+  });
+
   it('sets unique indexable metadata and a canonical URL for public pages', async () => {
     renderPage('/fitur');
 
@@ -195,14 +203,12 @@ describe('WarungKu interactions', () => {
       'Apakah WarungKu dapat menghitung keuntungan bersih?',
       /Belum secara lengkap.*bukan keuntungan bersih/,
     ],
-])('explains additional FAQ: %s', async (question, expected) => {
+  ])('explains additional FAQ: %s', async (question, expected) => {
     const user = userEvent.setup();
     renderPage('/panduan');
     await user.click(screen.getByRole('button', { name: question }));
     expect(await screen.findByText(expected)).toBeVisible();
   });
-
-
 
   it('makes report periods, Excel export, backup, and restore guides accessible now', async () => {
     const user = userEvent.setup();
@@ -212,26 +218,31 @@ describe('WarungKu interactions', () => {
       screen.getByRole('button', { name: /Membaca dan menyimpan laporan ke Excel/i })
     );
 
-    await waitFor(() => expect(screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)).toBeVisible());
-await waitFor(() => expect(screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)).toBeVisible());
-expect(screen.getByText(/Simpan file Excel/i)).toBeVisible();
+    await waitFor(() =>
+      expect(
+        screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)
+      ).toBeVisible()
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByText(/Pilih laporan harian, mingguan, bulanan, atau tahunan/i)
+      ).toBeVisible()
+    );
+    expect(screen.getByText(/Simpan file Excel/i)).toBeVisible();
 
+    await user.click(screen.getByText(/Membuat cadangan data/i));
 
+    await waitFor(
+      () => expect(screen.getByText(/Buka Pengaturan dan pilih Backup\\./i)).toBeVisible(),
+      { timeout: 3000 }
+    );
 
-await user.click(screen.getByText(/Membuat cadangan data/i));
+    await user.click(screen.getByText(/Memulihkan data dari cadangan/i));
 
-
-await waitFor(() => expect(screen.getByText(/Buka Pengaturan dan pilih Backup\\./i)).toBeVisible(), { timeout: 3000 });
-
-
-
-await user.click(screen.getByText(/Memulihkan data dari cadangan/i));
-
-expect(screen.getByText(/cadangan/i)).toBeVisible();
+    expect(screen.getByText(/cadangan/i)).toBeVisible();
     expect(screen.getByText(/cadangan/i)).toBeVisible();
     expect(screen.getByText(/mengganti|menimpa/i)).toBeVisible();
     expect(screen.queryByText(/pengembangan|dikembangkan|menyusul/i)).not.toBeInTheDocument();
-
   });
 
   it('switches between available dashboard, cashier, expenses, and debt examples', async () => {
@@ -288,7 +299,11 @@ expect(screen.getByText(/cadangan/i)).toBeVisible();
   it('has a download link to Google Group tester', () => {
     renderPage();
     const links = screen.getAllByRole('link', { name: /Gabung/ });
-    expect(links.some((link) => link.getAttribute('href') === 'https://groups.google.com/g/goenalabs-testers')).toBe(true);
+    expect(
+      links.some(
+        (link) => link.getAttribute('href') === 'https://groups.google.com/g/goenalabs-testers'
+      )
+    ).toBe(true);
   });
 
   it('expands a FAQ answer and collapses it again', async () => {
@@ -361,11 +376,3 @@ expect(screen.getByText(/cadangan/i)).toBeVisible();
     );
   });
 });
-
-
-
-
-
-
-
-
