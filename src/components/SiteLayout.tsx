@@ -198,7 +198,7 @@ export function SiteLayout() {
               {links}
             </Group>
             <Box visibleFrom="md">
-              <DownloadButton label="Gabung tester" size="sm" />
+              <DownloadButton size="sm" />
             </Box>
             <Burger
               opened={opened}
@@ -232,7 +232,7 @@ export function SiteLayout() {
                 <Stack gap={5}>
                   {links}
                   <Box mt="sm">
-                    <DownloadButton fullWidth label="Gabung tester" />
+                    <DownloadButton fullWidth />
                   </Box>
                 </Stack>
               </Container>

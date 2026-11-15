@@ -1,5 +1,6 @@
 export interface SiteConfig {
   playStoreUrl: string;
+  proUrl: string;
   premiumPrice: number;
   premiumPriceFinal: boolean;
   contactEmail: string;
@@ -67,13 +68,14 @@ export interface LegalDocument {
 
 // Empty values mean the corresponding public destination is not yet available.
 export const siteConfig: SiteConfig = {
-  playStoreUrl: 'https://groups.google.com/g/goenalabs-testers',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.geona.warungku.free',
+  proUrl: 'https://groups.google.com/g/goenalabs-testers',
   premiumPrice: 99000,
-  premiumPriceFinal: false,
+  premiumPriceFinal: true,
   contactEmail: 'bagasuwaidha007@gmail.com',
   supportPhone: '+62 896-1699-2877',
   siteUrl: 'https://warungku.bagasuwaidha.my.id/',
-  developerName: 'Bagas Uwaidha',
+  developerName: 'GoenaLabs',
   developerUrl: 'https://bagasuwaidha.my.id',
 };
 
@@ -93,9 +95,8 @@ export const offlineEditionNote =
   'Data usaha tersimpan di HP dan fitur utama dapat digunakan tanpa internet.';
 
 export const editionInformation = {
-  title: 'Kenali edisi Gratis dan Premium',
-  availability:
-    'Gabung Google Group tester untuk mendapatkan akses unduhan dan mengikuti pengembangan WarungKu.',
+  title: 'Kenali edisi Gratis dan Pro',
+  availability: 'WarungKu sudah rilis dan tersedia untuk diunduh melalui Google Play.',
   editions: [
     {
       name: 'WarungKu Gratis',
@@ -103,9 +104,8 @@ export const editionInformation = {
         'Semua kebutuhan dasar usaha dalam satu aplikasi: kasir, menu, pencatatan keuangan, transaksi, laporan, penyimpanan lokal, serta backup dan pemulihan data.',
     },
     {
-      name: 'WarungKu Premium',
-      description:
-        'Sekali bayar, gunakan selamanya*. Semua fitur Gratis dengan pengalaman lebih nyaman, bebas iklan, lebih bersih, dan mendukung pengembangan WarungKu.',
+      name: 'WarungKu Pro',
+      description: `Dukung kami untuk pengembangan fitur ke depannya dengan memilih versi Pro seharga ${premiumLabel}. Fitur Pro saat ini sama dengan versi Gratis.`,
     },
   ],
 };
@@ -122,9 +122,8 @@ export const editionFeatures = {
   ],
   premium: [
     'Seluruh fitur versi Gratis',
-    'Bebas iklan sepenuhnya',
-    'Pengalaman penggunaan lebih bersih',
-    'Mendukung pengembangan WarungKu',
+    'Fitur saat ini sama dengan versi Gratis',
+    'Mendukung pengembangan fitur WarungKu ke depannya',
   ],
 };
 
@@ -233,7 +232,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Bagaimana cara mendapatkan aplikasi Warungku?',
-    a: 'Gabung Google Group tester melalui tombol unduh pada situs ini untuk mendapatkan akses WarungKu.',
+    a: 'WarungKu sudah rilis. Unduh aplikasi melalui tombol Google Play pada situs ini.',
   },
   {
     q: 'Bagaimana cara menghubungi pengembang?',
@@ -243,7 +242,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Apakah WarungKu gratis?',
-    a: `${editionInformation.availability} WarungKu Gratis menyediakan kebutuhan dasar usaha. WarungKu Premium menambahkan pengalaman bebas iklan dan lebih bersih.`,
+    a: `${editionInformation.availability} WarungKu Gratis dapat digunakan tanpa biaya. Versi Pro seharga ${premiumLabel} memiliki fitur yang sama dengan versi Gratis dan merupakan dukungan untuk pengembangan fitur ke depannya.`,
   },
   {
     q: 'Bagaimana cara melihat kembali detail transaksi?',
@@ -645,7 +644,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         paragraphs: [
           'Catatan usaha utama disimpan di HP Anda. Pencatatan usaha dapat digunakan tanpa internet. Situs web ini menyediakan informasi aplikasi dan tidak membaca data keuangan warung Anda dari jarak jauh. Pengembang tidak memiliki akses ke data transaksi Anda.',
           offlineEditionNote,
-          'Versi Premium bebas iklan sepenuhnya dan mendukung pengalaman penggunaan yang lebih bersih.',
+          `Versi Pro seharga ${premiumLabel} memiliki fitur yang sama dengan versi Gratis dan mendukung pengembangan fitur ke depannya.`,
         ],
       },
       {

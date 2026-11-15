@@ -1,6 +1,7 @@
 import {
   IconArrowRight,
   IconBook,
+  IconBrandGooglePlay,
   IconBuildingStore,
   IconChartBar,
   IconCheck,
@@ -43,12 +44,14 @@ import {
   editionInformation,
   faqSupplements,
   faqs,
+  premiumLabel,
   siteConfig,
 } from '../data/content';
 
 const icons = {
   'i-arrow': IconArrowRight,
   'i-book': IconBook,
+  'brand-google-play': IconBrandGooglePlay,
   'i-box': IconPackage,
   'i-chart': IconChartBar,
   'i-check': IconCheck,
@@ -100,7 +103,7 @@ export function SectionHeading({
 }
 
 export function DownloadButton({
-  label = 'Gabung jadi tester',
+  label = 'Unduh di Google Play',
   variant = 'filled',
   size = 'md',
   fullWidth = false,
@@ -111,7 +114,12 @@ export function DownloadButton({
   fullWidth?: boolean;
 }) {
   const [opened, { open, close }] = useDisclosure(false);
-  const props = { variant, size, fullWidth, leftSection: <Icon name="i-download" size={19} /> };
+  const props = {
+    variant,
+    size,
+    fullWidth,
+    leftSection: <Icon name="brand-google-play" size={19} />,
+  };
   if (siteConfig.playStoreUrl) {
     return (
       <Button
@@ -134,14 +142,14 @@ export function DownloadButton({
         opened={opened}
         onClose={close}
         centered
-        title="Gabung Google Group tester"
+        title="Unduh WarungKu"
         transitionProps={{ duration: 0 }}
       >
         <Stack gap="lg">
           <ThemeIcon size={54} radius="xl" variant="light">
             <Icon name="i-download" size={27} />
           </ThemeIcon>
-          <Text>Gabung Google Group tester untuk mendapatkan akses unduhan WarungKu.</Text>
+          <Text>Tautan unduhan WarungKu belum tersedia. Silakan lihat panduan penggunaan.</Text>
           <Button
             component={Link}
             to="/panduan"
@@ -241,7 +249,7 @@ export function EditionInformation() {
   );
 }
 
-export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolean }) {
+export function PricingCards() {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xl" className="pricing-grid">
       <Card className="price-card" padding="xl" data-scroll-reveal>
@@ -278,18 +286,18 @@ export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolea
             <ThemeIcon size={44} variant="light" radius="md">
               <IconShieldCheck size={24} />
             </ThemeIcon>
-            <Badge variant="filled">Premium</Badge>
+            <Badge variant="filled">Pro</Badge>
           </Group>
           <Box>
-            <Title order={3}>WarungKu Premium</Title>
+            <Title order={3}>WarungKu Pro</Title>
             <Text c="dimmed" size="sm" mt={9}>
-              Sekali bayar, gunakan selamanya*.
+              Dukung kami untuk pengembangan fitur ke depannya dengan versi Pro.
             </Text>
           </Box>
           <Box>
-            <Text className="price-amount">Lebih nyaman</Text>
+            <Text className="price-amount">{premiumLabel}</Text>
             <Text c="dimmed" size="xs" mt={4}>
-              Semua fitur Gratis, tanpa iklan sepenuhnya.
+              Fitur Pro saat ini sama dengan versi Gratis.
             </Text>
           </Box>
           <Divider />
@@ -299,18 +307,15 @@ export function PricingCards({ onPricingPage = false }: { onPricingPage?: boolea
             ))}
           </List>
           <Box mt="auto" pt="md">
-            {onPricingPage ? (
-              <DownloadButton fullWidth label="Gabung tester" />
-            ) : (
-              <Button
-                component={Link}
-                to="/harga"
-                fullWidth
-                rightSection={<IconArrowRight size={18} />}
-              >
-                Informasi ketersediaan
-              </Button>
-            )}
+            <Button
+              component="a"
+              href={siteConfig.proUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              fullWidth
+            >
+              Dukung dengan versi Pro
+            </Button>
           </Box>
         </Stack>
       </Card>

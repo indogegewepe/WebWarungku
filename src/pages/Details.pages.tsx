@@ -158,7 +158,7 @@ export function FeaturesPage() {
                         </List>
                       </Box>
                       <Group mt="xs">
-                        <DownloadButton label="Gabung tester" variant="outline" size="sm" />
+                        <DownloadButton variant="outline" size="sm" />
                       </Group>
                     </Stack>
                   </Grid.Col>
@@ -255,13 +255,13 @@ export function PricingPage() {
       ),
     },
     {
-      label: 'Akses unduhan Google Group tester',
+      label: 'Unduh di Google Play',
       status: (
         <ComparisonValue
           text={
             siteConfig.playStoreUrl
-              ? 'Gabung Google Group tester untuk mendapatkan akses unduhan.'
-              : 'Akses Google Group tester belum tersedia pada situs ini.'
+              ? 'WarungKu sudah rilis dan tersedia di Google Play.'
+              : 'Tautan Google Play belum tersedia pada situs ini.'
           }
           available={Boolean(siteConfig.playStoreUrl)}
         />
@@ -277,13 +277,13 @@ export function PricingPage() {
             page
             eyebrow="Ketersediaan aplikasi"
             title="Ketersediaan aplikasi dan harga."
-            description="Kenali kemampuan aplikasi dan ketersediaan tautan unduhan resminya."
+            description="WarungKu sudah rilis di Google Play. Gunakan versi Gratis atau dukung pengembangan fitur melalui versi Pro."
           />
         </Container>
       </section>
       <section className="section" style={{ paddingTop: 24 }}>
         <Container size="lg">
-          <PricingCards onPricingPage />
+          <PricingCards />
           <EditionInformation />
           <Box mt={64}>
             <Title order={2} size="h3" mb="lg">
@@ -314,11 +314,12 @@ export function PricingPage() {
               </Table.ScrollContainer>
             </Card>
             <Text size="xs" c="dimmed" lh={1.8} mt="md">
-              Informasi harga resmi belum tersedia pada situs ini.
+              Versi Pro memiliki fitur yang sama dengan versi Gratis. Pembelian Pro mendukung
+              pengembangan fitur WarungKu ke depannya.
             </Text>
           </Box>
           <Group justify="center" mt={48}>
-            <DownloadButton label="Gabung tester" />
+            <DownloadButton />
             <Button component={Link} to="/panduan" variant="outline">
               Baca pertanyaan umum
             </Button>

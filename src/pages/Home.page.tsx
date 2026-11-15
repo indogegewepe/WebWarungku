@@ -53,7 +53,7 @@ const steps = [
   {
     title: 'Unduh WarungKu',
     description:
-      'Gabung Google Group tester untuk mendapatkan akses unduhan WarungKu. Aplikasi tidak memerlukan pembuatan akun.',
+      'WarungKu sudah rilis di Google Play. Unduh aplikasinya tanpa perlu membuat akun untuk mencatat data.',
     icon: 'i-download',
   },
   {
@@ -548,7 +548,7 @@ export function HomePage() {
               Kenali fitur kasir, pencatatan keuangan, utang-piutang, dan laporan Warungku.
             </Text>
             <Group justify="center" gap={14}>
-              <DownloadButton label="Gabung jadi tester" variant="white" size="lg" />
+              <DownloadButton variant="white" size="lg" />
               <Button
                 component={Link}
                 to="/harga"

@@ -119,7 +119,7 @@ describe('WarungKu pages', () => {
     expect(screen.getAllByRole('img', { name: /^Tampilan /i })).toHaveLength(8);
   });
 
-  it('shows current capabilities and download status without inventing a paid tier', () => {
+  it('shows current capabilities and the released Google Play download', () => {
     renderPage('/harga');
 
     expect(screen.getByRole('columnheader', { name: 'Kemampuan' })).toBeVisible();
@@ -141,11 +141,11 @@ describe('WarungKu pages', () => {
     const wifiRow = screen.getByRole('row', { name: /Tampilkan Wi-Fi di struk/i });
     expect(wifiRow.textContent).toMatch(/Nama Wi-Fi/i);
     expect(wifiRow.textContent).toMatch(/kata sandi/i);
-    const downloadRow = screen.getByRole('row', { name: /Akses unduhan Google Group tester/i });
-    expect(downloadRow.textContent).toMatch(/Gabung Google Group tester/i);
+    const downloadRow = screen.getByRole('row', { name: /Unduh di Google Play/i });
+    expect(downloadRow.textContent).toMatch(/sudah rilis.*Google Play/i);
 
     expect(backupRow.textContent).not.toMatch(/pengembangan|dikembangkan|rencana/i);
-    expect(screen.getByText('Informasi harga resmi belum tersedia pada situs ini.')).toBeVisible();
+    expect(screen.getByText('Rp99.000')).toBeVisible();
   });
 
   it.each(['/beranda', '/fitur', '/harga', '/panduan', '/privasi', '/syarat'])(
@@ -156,20 +156,26 @@ describe('WarungKu pages', () => {
       expect(document.body.textContent).not.toMatch(
         /\b(sku|barcode|ingredients|gudang|restock)\b|kedaluwarsa|stok otomatis|sinkronisasi otomatis/i
       );
-      expect(document.body.textContent).not.toMatch(/AdMob|Google Play Billing|Rp99\.000/i);
+      expect(document.body.textContent).not.toMatch(
+        /AdMob|Google Play Billing|tester|bebas iklan/i
+      );
     }
   );
 
-  it('adds edition details while retaining the original pricing cards', () => {
+  it('explains Pro support pricing without promising extra features', () => {
     renderPage('/harga');
     expect(screen.getByRole('heading', { name: 'WarungKu Gratis' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'WarungKu Premium' })).toBeVisible();
-    const editions = screen.getByRole('region', { name: 'Kenali edisi Gratis dan Premium' });
-    expect(editions.textContent).toMatch(/Google Group tester/);
+    expect(screen.getByRole('heading', { name: 'WarungKu Pro' })).toBeVisible();
+    const editions = screen.getByRole('region', { name: 'Kenali edisi Gratis dan Pro' });
+    expect(editions.textContent).toMatch(/sudah rilis.*Google Play/);
     expect(editions.textContent).toMatch(/Gratis.*kasir.*backup dan pemulihan data/s);
-    expect(editions.textContent).toMatch(/Premium.*Sekali bayar.*bebas iklan/s);
-    const downloadRow = screen.getByRole('row', { name: /Akses unduhan Google Group tester/i });
-    expect(downloadRow.textContent).toMatch(/Google Group tester/);
+    expect(editions.textContent).toMatch(/Pro.*Dukung kami.*Rp99\.000.*sama dengan versi Gratis/s);
+    expect(screen.getByRole('link', { name: 'Dukung dengan versi Pro' })).toHaveAttribute(
+      'href',
+      'https://groups.google.com/u/1/g/goenalabs-testers'
+    );
+    const downloadRow = screen.getByRole('row', { name: /Unduh di Google Play/i });
+    expect(downloadRow.textContent).toMatch(/Google Play/);
   });
 
   it('adds automatic totals, PNG receipts, backup format, and financial limits', () => {
@@ -193,7 +199,7 @@ describe('WarungKu pages', () => {
 
 describe('WarungKu interactions', () => {
   it.each([
-    ['Apakah WarungKu gratis?', /Google Group tester.*Premium.*bebas iklan/],
+    ['Apakah WarungKu gratis?', /Google Play.*Pro.*Rp99\.000.*fitur yang sama/],
     ['Bagaimana cara melihat kembali detail transaksi?', /Bagikan Nota/],
     [
       'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
@@ -296,12 +302,14 @@ describe('WarungKu interactions', () => {
     expect(within(preview).queryByText('Biaya menjalankan warung')).not.toBeInTheDocument();
   });
 
-  it('has a download link to Google Group tester', () => {
+  it('links every Google Play download to the released app', () => {
     renderPage();
-    const links = screen.getAllByRole('link', { name: /Gabung/ });
+    const links = screen.getAllByRole('link', { name: /Unduh di Google Play/ });
     expect(
-      links.some(
-        (link) => link.getAttribute('href') === 'https://groups.google.com/g/goenalabs-testers'
+      links.every(
+        (link) =>
+          link.getAttribute('href') ===
+          'https://play.google.com/store/apps/details?id=com.geona.warungku.free'
       )
     ).toBe(true);
   });
