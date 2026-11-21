@@ -230,13 +230,15 @@ export function PricingPage() {
     },
     {
       label: 'Pembuatan akun',
-      status: <ComparisonValue text="Tidak perlu membuat akun untuk mencatat kegiatan warung." />,
+      status: (
+        <ComparisonValue text="Tidak perlu membuat akun untuk mencatat kegiatan warung. Login Google untuk menggunakan backup otomatis." />
+      ),
     },
     {
       label: 'Cadangkan dan pulihkan data',
       status: (
         <ComparisonValue
-          text="Tersedia melalui Pengaturan. Pemulihan mengganti data saat ini dengan isi cadangan setelah Anda mengonfirmasi."
+          text="Tersedia melalui Pengaturan. Cukup login Google untuk backup otomatis. Backup manual juga tersedia. Pemulihan mengganti data saat ini dengan isi cadangan setelah Anda mengonfirmasi."
           available
         />
       ),

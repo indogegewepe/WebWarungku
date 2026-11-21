@@ -70,7 +70,7 @@ const steps = [
   {
     title: 'Baca laporan & cadangkan',
     description:
-      'Lihat ringkasan penjualan, simpan laporan ke Excel, lalu buat cadangan data melalui Pengaturan.',
+      'Lihat ringkasan penjualan, simpan laporan ke Excel, lalu login Google untuk backup otomatis.',
     icon: 'i-chart',
   },
 ];
@@ -92,8 +92,9 @@ const privacy = [
   },
   {
     icon: 'i-refresh',
-    title: 'Cadangan data melalui file',
-    description: 'Cadangkan data ke file dan pulihkan melalui Pengaturan saat diperlukan.',
+    title: 'Backup otomatis',
+    description:
+      'Cukup login Google untuk menggunakan backup otomatis. Backup manual juga tersedia.',
   },
 ];
 
@@ -494,7 +495,8 @@ export function HomePage() {
                     tersimpan di perangkat Anda.
                   </List.Item>
                   <List.Item>
-                    File cadangan dan Excel disimpan atau dibagikan melalui pilihan Anda.
+                    Login Google untuk backup otomatis. File cadangan manual dan Excel dapat
+                    disimpan atau dibagikan melalui pilihan Anda.
                   </List.Item>
                   <List.Item>
                     Informasi Wi-Fi pada struk hanya ditampilkan jika Anda mengaktifkan opsinya.

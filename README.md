@@ -32,7 +32,7 @@ npm test            # Typecheck, format, lint, pengujian UI, dan build
 | Buku piutang pelanggan dan utang modal | Piutang dari penjualan pelanggan serta kewajiban pembelian bahan secara tempo kepada pemasok, termasuk pencatatan pembayaran dan sisa kewajiban. |
 | Laporan dan rekap keuangan | Rekap di layar untuk harian/bulanan; ekspor Excel (.xlsx) untuk harian, mingguan, bulanan, dan tahunan. |
 | Riwayat transaksi | Riwayat penjualan, pembelian, biaya operasional, dan pembayaran piutang pelanggan dengan detail serta berbagi nota. |
-| Pengaturan | Backup JSON manual, restore file dengan validasi/konfirmasi, serta pengaturan informasi Wi-Fi yang ditampilkan pada struk. |
+| Pengaturan | Backup otomatis setelah login Google, backup JSON manual, restore file dengan validasi/konfirmasi, serta pengaturan informasi Wi-Fi yang ditampilkan pada struk. |
 
 Pembelian bahan dicatat sebagai pengeluaran atau kewajiban keuangan. Kuantitas pembelian merupakan rincian transaksi. Daftar menu menjadi referensi kasir.
 

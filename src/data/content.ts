@@ -92,7 +92,7 @@ export const coreFeatureSummary =
   'Kasir, pengeluaran, daftar menu, utang-piutang, laporan keuangan, riwayat transaksi, serta pencadangan dan pemulihan data.';
 
 export const offlineEditionNote =
-  'Data usaha tersimpan di HP dan fitur utama dapat digunakan tanpa internet.';
+  'Data usaha tersimpan di HP dan fitur utama dapat digunakan tanpa internet. Login Google dan backup otomatis memerlukan koneksi internet.';
 
 export const editionInformation = {
   title: 'Kenali edisi Gratis dan Pro',
@@ -137,18 +137,18 @@ export const featureSupplements: Record<string, string> = {
   'f-riwayat':
     'Detail pembelian yang tersimpan memuat menu, jumlah, harga, subtotal, total, dan metode pembayaran. Periksa kembali saat detail pesanan terlupakan, lalu gunakan Bagikan Nota (webp) jika diperlukan. Berbagi gambar nota bukan pencetakan langsung ke printer.',
   'f-pengaturan':
-    'Backup menghasilkan berkas JSON secara manual. Simpan salinannya di tempat lain agar dapat diakses jika HP rusak atau hilang, lalu gunakan Restore saat berganti HP. Restore mengganti data saat ini; cadangkan dahulu data yang masih diperlukan. Tidak ada sinkronisasi cloud otomatis.',
+    'Cukup login Google untuk menggunakan backup otomatis. Backup manual dalam berkas tetap dapat digunakan. Restore mengganti data saat ini; cadangkan dahulu data yang masih diperlukan.',
 };
 
 export const faqSupplements: Record<string, string> = {
   'Apakah Warungku bisa digunakan tanpa internet?': offlineEditionNote,
   'Bagaimana cara memindahkan atau memulihkan data?':
-    'Cadangan dibuat secara manual dalam berkas JSON. Simpan salinannya di tempat lain agar tetap dapat diakses jika HP lama rusak atau hilang.',
+    'Backup otomatis tersedia setelah login Google. Untuk pemulihan melalui file simpan salinan cadangan di tempat yang dapat Anda akses kembali.',
 };
 
 export const guideSupplements: Record<string, string> = {
   'Mencatat penjualan melalui Kasir': featureSupplements['f-transaksi'],
-  'Membuat cadangan data': 'File cadangan simpan kemanapun yang kamu mau',
+  'Membuat cadangan data': 'Cukup login Google untuk backup otomatis. Anda juga dapat menyimpan file cadangan manual di lokasi pilihan Anda.',
 };
 
 export const dashboardMetrics: { label: string; description: string }[] = [
@@ -192,7 +192,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Di mana data transaksi saya disimpan?',
-    a: 'Catatan usaha, termasuk penjualan, pengeluaran, daftar menu, dan utang-piutang, disimpan di HP Anda. Situs web ini tidak membaca data keuangan warung Anda. Gunakan pilihan Backup untuk membuat cadangan dan Restore untuk memulihkan data pada Pengaturan.',
+    a: 'Catatan usaha, termasuk penjualan, pengeluaran, daftar menu, dan utang-piutang, disimpan di HP Anda. Setelah login Google, Anda dapat menggunakan backup otomatis. Situs web ini tidak membaca data keuangan warung Anda. Backup manual dan Restore juga tersedia pada Pengaturan.',
   },
   {
     q: 'Untuk apa daftar menu warung?',
@@ -216,7 +216,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Apakah data akan hilang jika HP rusak?',
-    a: 'Data tersimpan di perangkat. Jika perangkat rusak atau hilang, data yang belum dicadangkan dapat ikut hilang. Gunakan Backup pada Pengaturan dan simpan salinannya di tempat yang dapat Anda akses kembali. Pilih Restore untuk memulihkan data dari cadangan yang telah dibuat.',
+    a: 'Data yang belum dicadangkan dapat ikut hilang jika HP rusak atau hilang. Login Google untuk menggunakan backup otomatis. Pastikan cadangan telah berhasil dibuat. Anda juga dapat membuat backup manual dan menyimpan salinannya di tempat yang dapat diakses kembali.',
   },
   {
     q: 'Bagaimana cara memindahkan atau memulihkan data?',
@@ -228,7 +228,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Apakah saya harus membuat akun?',
-    a: 'Tidak perlu membuat akun untuk mencatat data. Data langsung tersimpan di HP Anda.',
+    a: 'Tidak perlu membuat akun untuk mencatat data. Data langsung tersimpan di HP Anda. Jika ingin menggunakan backup otomatis, cukup login Google.',
   },
   {
     q: 'Bagaimana cara mendapatkan aplikasi Warungku?',
@@ -315,7 +315,7 @@ export const moreFeatures: MoreFeature[] = [
   {
     icon: 'i-refresh',
     name: 'Pengaturan dan keamanan data',
-    desc: 'Buat cadangan data, pulihkan catatan, dan atur informasi Wi-Fi pada struk.',
+    desc: 'Login Google untuk backup otomatis, pulihkan catatan, dan atur informasi Wi-Fi pada struk.',
     status: 'tersedia',
   },
 ];
@@ -457,7 +457,7 @@ export const features: Feature[] = [
     problem:
       'Pengaturan membantu Anda membuat salinan data, memulihkan catatan usaha, dan mengatur informasi Wi-Fi yang ingin ditampilkan pada struk pelanggan.',
     steps: [
-      'Pilih Backup pada Pengaturan untuk membuat cadangan data.',
+      'Login Google untuk menggunakan backup otomatis. Backup manual juga tersedia pada Pengaturan.',
       'Pilih Restore untuk memulihkan data dari file cadangan. Setelah Anda mengonfirmasi, data yang ada akan diganti dengan isi cadangan.',
       'Isi nama Wi-Fi dan kata sandi yang ingin dibagikan pada struk.',
       'Atur Tampilkan WiFi di Struk sesuai kebutuhan warung.',
@@ -580,7 +580,7 @@ export const guides: Guide[] = [
     title: 'Menggunakan Pengaturan',
     steps: [
       'Buka Pengaturan pada aplikasi.',
-      'Pilih Backup untuk membuat cadangan data atau Restore untuk memulihkannya.',
+      'Login Google untuk backup otomatis, atau gunakan Backup manual dan Restore sesuai kebutuhan.',
       'Atur informasi Wi-Fi yang ingin ditampilkan pada struk.',
       'Periksa kembali pengaturan yang sudah disimpan.',
     ],
@@ -588,12 +588,12 @@ export const guides: Guide[] = [
   {
     title: 'Membuat cadangan data',
     steps: [
-      'Buka Pengaturan dan pilih Backup.',
-      'Buat file cadangan data melalui pilihan yang tersedia di aplikasi.',
-      'Simpan file cadangan di lokasi yang dapat Anda akses kembali.',
-      'Buat cadangan terbaru setelah pencatatan penting.',
+      'Login Google di aplikasi untuk menggunakan backup otomatis.',
+      'Gunakan koneksi internet saat login dan pencadangan otomatis.',
+      'Untuk membuat cadangan manual, buka Pengaturan dan pilih Backup.',
+      'Simpan file cadangan manual di lokasi yang dapat Anda akses kembali.',
     ],
-    note: 'Cadangan dibuat saat Anda memilih Backup di aplikasi. Simpan salinan yang dapat diakses jika perangkat utama rusak atau hilang.',
+    note: 'Backup otomatis tersedia setelah login Google. Pastikan cadangan telah berhasil dibuat sebelum menghapus data aplikasi atau berganti HP.',
   },
   {
     title: 'Memulihkan data dari cadangan',
@@ -629,7 +629,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
         title: '1. Jenis data yang diproses',
         paragraphs: [
           'Warungku memproses data yang Anda masukkan sendiri saat menggunakan aplikasi, antara lain:',
-          'Warungku tidak memerlukan pembuatan akun untuk mencatat kegiatan usaha.',
+          'Warungku tidak memerlukan pembuatan akun untuk mencatat kegiatan usaha. Login Google digunakan jika Anda ingin menggunakan backup otomatis.',
         ],
         items: [
           'Data menu atau produk yang digunakan sebagai pilihan saat mencatat penjualan.',
@@ -662,7 +662,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
       {
         title: '5. Cadangkan dan pulihkan data',
         paragraphs: [
-          'Pada Pengaturan, pilih Backup untuk membuat cadangan data atau Restore untuk memulihkannya. Anda membuat file cadangan secara manual dan memilihnya saat pemulihan. Setelah Anda mengonfirmasi pemulihan, data aplikasi yang ada diganti dengan isi cadangan. Buat cadangan data saat ini terlebih dahulu jika masih perlu disimpan.',
+          'Backup otomatis tersedia setelah Anda login Google. Anda juga dapat memilih Backup pada Pengaturan untuk membuat file cadangan manual atau Restore untuk memulihkannya. Setelah Anda mengonfirmasi pemulihan, data aplikasi yang ada diganti dengan isi cadangan. Buat cadangan data saat ini terlebih dahulu jika masih perlu disimpan.',
         ],
       },
       {
@@ -728,7 +728,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
       {
         title: '5. Tanggung jawab membuat cadangan dan memulihkan data',
         paragraphs: [
-          'Catatan usaha tersimpan di perangkat Anda. Gunakan Backup pada Pengaturan dan jaga file cadangan agar dapat dipakai melalui Restore ketika dibutuhkan. Pemulihan mengganti data saat ini dengan isi cadangan setelah Anda mengonfirmasi. Buat salinan data yang masih diperlukan sebelum pemulihan.',
+          'Catatan usaha tersimpan di perangkat Anda. Login Google untuk menggunakan backup otomatis. Pastikan cadangan berhasil dibuat. Jika menggunakan backup manual, jaga file cadangan agar dapat dipakai melalui Restore ketika dibutuhkan. Pemulihan mengganti data saat ini dengan isi cadangan setelah Anda mengonfirmasi. Buat salinan data yang masih diperlukan sebelum pemulihan.',
         ],
       },
       {

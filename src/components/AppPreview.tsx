@@ -465,10 +465,10 @@ export function HeroPhone() {
             </ThemeIcon>
             <Box>
               <Text size="xs" fw={800}>
-                Cadangan data melalui file
+                Backup otomatis
               </Text>
               <Text size="xs" c="dimmed">
-                Tersedia di Pengaturan
+                Cukup login Google
               </Text>
             </Box>
           </Group>

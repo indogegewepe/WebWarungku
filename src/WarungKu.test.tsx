@@ -189,7 +189,7 @@ describe('WarungKu pages', () => {
       /belum menghitung keuntungan bersih/
     );
     expect(document.getElementById('f-pengaturan')!.textContent).toMatch(
-      /JSON.*manual.*tempat lain.*berganti HP/s
+      /login Google.*backup otomatis.*manual.*JSON/s
     );
     expect(document.getElementById('f-riwayat')!.textContent).toMatch(
       /menu, jumlah, harga, subtotal, total/
@@ -236,19 +236,29 @@ describe('WarungKu interactions', () => {
     );
     expect(screen.getByText(/Simpan file Excel/i)).toBeVisible();
 
-    await user.click(screen.getByText(/Membuat cadangan data/i));
+    await user.click(screen.getByRole('button', { name: /Membuat cadangan data/ }));
 
     await waitFor(
-      () => expect(screen.getByText(/Buka Pengaturan dan pilih Backup\\./i)).toBeVisible(),
+      () =>
+        expect(
+          screen.getByText('Login Google di aplikasi untuk menggunakan backup otomatis.')
+        ).toBeVisible(),
       { timeout: 3000 }
     );
 
     await user.click(screen.getByText(/Memulihkan data dari cadangan/i));
 
-    expect(screen.getByText(/cadangan/i)).toBeVisible();
-    expect(screen.getByText(/cadangan/i)).toBeVisible();
-    expect(screen.getByText(/mengganti|menimpa/i)).toBeVisible();
-    expect(screen.queryByText(/pengembangan|dikembangkan|menyusul/i)).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        screen.getByText('Siapkan file cadangan Warungku dan buka Restore pada Pengaturan.')
+      ).toBeVisible()
+    );
+    expect(screen.getByText(/^Pemulihan mengganti data yang ada/)).toBeVisible();
+    const restoreButton = screen.getByRole('button', { name: /Memulihkan data dari cadangan/ });
+    const restorePanel = document.getElementById(restoreButton.getAttribute('aria-controls')!)!;
+    expect(
+      within(restorePanel).queryByText(/pengembangan|dikembangkan|menyusul/i)
+    ).not.toBeInTheDocument();
   });
 
   it('switches between available dashboard, cashier, expenses, and debt examples', async () => {

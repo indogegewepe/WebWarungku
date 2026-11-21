@@ -9,7 +9,7 @@ interface PageSeo {
 }
 
 const defaultDescription =
-  'WarungKu adalah aplikasi kasir dan pencatatan keuangan warung untuk penjualan, pengeluaran, utang-piutang, laporan Excel, serta cadangan data.';
+  'WarungKu adalah aplikasi kasir dan pencatatan keuangan warung untuk penjualan, pengeluaran, utang-piutang, laporan Excel, serta backup otomatis setelah login Google.';
 const socialImagePath = '/android-chrome-512x512.png';
 const socialImageAlt = 'Logo aplikasi WarungKu';
 
@@ -21,7 +21,7 @@ const pageSeo: Record<string, PageSeo> = {
   '/fitur': {
     title: 'Fitur Aplikasi Kasir WarungKu',
     description:
-      'Pelajari fitur WarungKu untuk kasir, pengeluaran, daftar menu, piutang pelanggan, utang modal, laporan Excel, riwayat transaksi, dan cadangan data.',
+      'Pelajari fitur WarungKu untuk kasir, pengeluaran, daftar menu, piutang pelanggan, utang modal, laporan Excel, riwayat transaksi, dan backup otomatis setelah login Google.',
   },
   '/harga': {
     title: 'Ketersediaan dan Harga WarungKu',
