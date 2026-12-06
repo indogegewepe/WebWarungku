@@ -202,8 +202,8 @@ describe('WarungKu interactions', () => {
     ['Apakah WarungKu gratis?', /Google Play.*Pro.*Rp99\.000.*fitur yang sama/],
     ['Bagaimana cara melihat kembali detail transaksi?', /Bagikan Nota/],
     [
-      'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
-      /Belum\..*bukan pengelolaan jumlah stok/,
+      'Bagaimana cara menggunakan backup otomatis?',
+      /Login Google.*Google Drive Anda.*akun Google masing-masing/,
     ],
     [
       'Apakah WarungKu dapat menghitung keuntungan bersih?',
@@ -261,55 +261,73 @@ describe('WarungKu interactions', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('switches between available dashboard, cashier, expenses, and debt examples', async () => {
+  it('navigates the five Android preview screens and their example tabs', async () => {
     const user = userEvent.setup();
-    const { container } = renderPage();
-    const preview = container.querySelector<HTMLElement>('[aria-live="polite"]');
-    expect(preview).not.toBeNull();
-    if (!preview) {
-      throw new Error('The app preview must announce screen changes.');
-    }
+    renderPage();
+    const preview = within(screen.getByRole('region', { name: 'Preview aplikasi WarungKu' }));
+    const navigation = within(
+      preview.getByRole('navigation', { name: 'Navigasi preview aplikasi' })
+    );
+    expect(navigation.getByRole('button', { name: 'Beranda' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(preview.getByRole('heading', { name: 'Ringkasan hari ini' })).toBeVisible();
 
-    const summaryButton = screen.getByRole('button', { name: 'Ringkasan' });
-    const cashierButton = screen.getByRole('button', { name: 'Kasir' });
-    const expenseButton = screen.getByRole('button', { name: 'Pengeluaran' });
-    const debtButton = screen.getByRole('button', { name: 'Utang-Piutang' });
+    const home = preview.getByRole('region', { name: 'Layar Beranda' });
+    home.scrollTop = 200;
+    await user.click(navigation.getByRole('button', { name: 'Kasir' }));
+    expect(preview.getByText('Keranjang contoh')).toBeVisible();
+    expect(preview.getByRole('region', { name: 'Layar Kasir' }).scrollTop).toBe(0);
+    expect(preview.getByText('Rp34.000')).toBeVisible();
+    expect(preview.queryByText('Detail transaksi #1042')).not.toBeInTheDocument();
 
-    expect(summaryButton).toHaveAttribute('aria-pressed', 'true');
-    for (const label of [
-      'Total saldo',
-      'Penjualan hari ini',
-      'Pembelian bahan',
-      'Biaya menjalankan warung',
-      'Sisa piutang pelanggan',
-      'Transaksi terbaru',
-    ]) {
-      expect(within(preview).getAllByText(label)[0]).toBeVisible();
-    }
+    await user.click(navigation.getByRole('button', { name: 'Laporan' }));
+    const report = within(preview.getByRole('region', { name: 'Layar Laporan' }));
+    expect(report.getByText('Rp248.500')).toBeVisible();
+    await user.click(report.getByRole('button', { name: 'Mingguan' }));
+    expect(report.getByText('Rp1.242.500')).toBeVisible();
+    expect(report.getByText('40 unit terjual')).toBeVisible();
+    await user.click(report.getByRole('button', { name: 'Bulanan' }));
+    expect(report.getByText('Rp4.970.000')).toBeVisible();
+    expect(report.getByText(/bukan keuntungan bersih/)).toBeVisible();
 
-    await user.click(cashierButton);
+    await user.click(navigation.getByRole('button', { name: 'Menu preview' }));
+    await user.click(
+      within(preview.getByRole('dialog')).getByRole('button', { name: 'Pengeluaran' })
+    );
+    const expense = within(preview.getByRole('region', { name: 'Layar Pengeluaran' }));
+    expect(expense.getByText('Gas')).toBeVisible();
+    await user.click(expense.getByRole('button', { name: 'Pembelian Bahan' }));
+    expect(expense.getByText('Bahan masakan')).toBeVisible();
+    expect(expense.queryByText('Gas')).not.toBeInTheDocument();
 
-    expect(cashierButton).toHaveAttribute('aria-pressed', 'true');
-    expect(summaryButton).toHaveAttribute('aria-pressed', 'false');
-    expect(within(preview).getByText('Detail transaksi #1042')).toBeVisible();
-    expect(within(preview).queryByText('Penjualan hari ini')).not.toBeInTheDocument();
+    await user.click(navigation.getByRole('button', { name: 'Menu preview' }));
+    await user.click(
+      within(preview.getByRole('dialog')).getByRole('button', { name: 'Utang-Piutang' })
+    );
+    const debt = within(preview.getByRole('region', { name: 'Layar Utang-Piutang' }));
+    expect(debt.getByText('Bu Ratna')).toBeVisible();
+    await user.click(debt.getByRole('button', { name: 'Hutang Modal' }));
+    expect(debt.getByText('Pemasok Sinar')).toBeVisible();
+    expect(debt.queryByText('Bu Ratna')).not.toBeInTheDocument();
+    expect(preview.queryByRole('img')).not.toBeInTheDocument();
+  });
 
-    await user.click(expenseButton);
-
-    expect(expenseButton).toHaveAttribute('aria-pressed', 'true');
-    expect(cashierButton).toHaveAttribute('aria-pressed', 'false');
-    expect(within(preview).getByText('Pembelian bahan')).toBeVisible();
-    expect(within(preview).getByText('Biaya menjalankan warung')).toBeVisible();
-    expect(within(preview).queryByText('Detail transaksi #1042')).not.toBeInTheDocument();
-
-    await user.click(debtButton);
-
-    expect(debtButton).toHaveAttribute('aria-pressed', 'true');
-    expect(expenseButton).toHaveAttribute('aria-pressed', 'false');
-    expect(within(preview).getByText('Piutang pelanggan')).toBeVisible();
-    expect(within(preview).getByText('Utang modal')).toBeVisible();
-    expect(within(preview).getByText('Bu Ratna')).toBeVisible();
-    expect(within(preview).queryByText('Biaya menjalankan warung')).not.toBeInTheDocument();
+  it('closes the preview menu with Escape and restores focus to its trigger', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const preview = within(screen.getByRole('region', { name: 'Preview aplikasi WarungKu' }));
+    const trigger = preview.getByRole('button', { name: 'Menu preview' });
+    await user.click(trigger);
+    expect(preview.getByRole('dialog')).toBeVisible();
+    await user.keyboard('{Escape}');
+    expect(preview.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    await user.click(trigger);
+    await user.click(preview.getByRole('button', { name: 'Kembali ke preview' }));
+    expect(preview.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it('links every Google Play download to the released app', () => {

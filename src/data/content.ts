@@ -131,24 +131,25 @@ export const featureSupplements: Record<string, string> = {
   'f-dashboard':
     'Total saldo bukan keuntungan bersih. Gunakan ringkasan untuk memantau catatan usaha dengan tetap memperhatikan batas perhitungan saldo di bawah ini.',
   'f-transaksi':
-    'Kurangi pencatatan manual: total dihitung otomatis dari harga dan jumlah. Sesuaikan harga sesuai pesanan, misalnya setengah porsi atau jumbo; harga porsi tidak ditentukan otomatis. Setelah disimpan, bagikan nota sebagai gambar webp melalui detail penjualan.',
+    'Kurangi pencatatan manual: total dihitung otomatis dari harga dan jumlah. Sesuaikan harga sesuai pesanan, misalnya setengah porsi atau jumbo; harga porsi tidak ditentukan otomatis. Setelah disimpan, bagikan nota sebagai gambar png melalui detail penjualan.',
   'f-laporan':
-    'Kurangi pekerjaan menyusun rekap secara manual dan gunakan file Excel untuk dokumentasi atau evaluasi. Laporan belum menghitung keuntungan bersih usaha secara lengkap.',
+    'Omzet mencakup penjualan tunai dan berutang, pembayaran piutang tidak menambah omzet lagi. Kas masuk berasal dari penjualan tunai dan pembayaran piutang. Kas keluar mencakup pembelian tunai, pembayaran pemasok, dan biaya usaha.',
   'f-riwayat':
-    'Detail pembelian yang tersimpan memuat menu, jumlah, harga, subtotal, total, dan metode pembayaran. Periksa kembali saat detail pesanan terlupakan, lalu gunakan Bagikan Nota (webp) jika diperlukan. Berbagi gambar nota bukan pencetakan langsung ke printer.',
+    'Detail pembelian yang tersimpan memuat menu, jumlah, harga, subtotal, total, dan metode pembayaran. Periksa kembali saat detail pesanan terlupakan, lalu gunakan Bagikan Nota jika diperlukan.',
   'f-pengaturan':
-    'Cukup login Google untuk menggunakan backup otomatis. Backup manual dalam berkas tetap dapat digunakan. Restore mengganti data saat ini; cadangkan dahulu data yang masih diperlukan.',
+    'Login Google untuk backup otomatis ke Google Drive Anda. Backup manual dan pemulihan melalui file cadangan juga tersedia.',
 };
 
 export const faqSupplements: Record<string, string> = {
   'Apakah Warungku bisa digunakan tanpa internet?': offlineEditionNote,
   'Bagaimana cara memindahkan atau memulihkan data?':
-    'Backup otomatis tersedia setelah login Google. Untuk pemulihan melalui file simpan salinan cadangan di tempat yang dapat Anda akses kembali.',
+    'Cadangan otomatis tersimpan di Google Drive akun Google yang Anda gunakan. Pemulihan melalui file cadangan juga tersedia.',
 };
 
 export const guideSupplements: Record<string, string> = {
   'Mencatat penjualan melalui Kasir': featureSupplements['f-transaksi'],
-  'Membuat cadangan data': 'Cukup login Google untuk backup otomatis. Anda juga dapat menyimpan file cadangan manual di lokasi pilihan Anda.',
+  'Membuat cadangan data':
+    'Login Google untuk backup otomatis ke Google Drive Anda. Anda juga dapat menyimpan file cadangan manual di lokasi pilihan Anda.',
 };
 
 export const dashboardMetrics: { label: string; description: string }[] = [
@@ -212,15 +213,15 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Apakah laporan bisa disimpan sebagai file Excel?',
-    a: 'Ya. Laporan Excel tersedia untuk harian, mingguan, bulanan, dan tahunan. Tampilan laporan di aplikasi menyediakan ringkasan harian dan bulanan. Tagihan pelanggan di laporan Excel dihitung dari penjualan berutang dikurangi pembayaran selama rentang waktu yang dipilih. Angka ini bisa berbeda dari total tagihan yang belum dibayar pada ringkasan penjualan, yang dihitung dari seluruh catatan.',
+    a: 'Ya. Laporan Excel tersedia untuk harian, mingguan, bulanan, dan tahunan. Pilih periode, lalu simpan atau bagikan file laporan. Di aplikasi, Anda juga dapat meninjau omzet, perbandingan penjualan, lima menu terlaris, dan ringkasan kas.',
   },
   {
-    q: 'Apakah data akan hilang jika HP rusak?',
-    a: 'Data yang belum dicadangkan dapat ikut hilang jika HP rusak atau hilang. Login Google untuk menggunakan backup otomatis. Pastikan cadangan telah berhasil dibuat. Anda juga dapat membuat backup manual dan menyimpan salinannya di tempat yang dapat diakses kembali.',
+    q: 'Bagaimana cara menggunakan backup otomatis?',
+    a: 'Login Google di aplikasi untuk backup otomatis ke Google Drive Anda. Cadangan terhubung dengan akun Google masing-masing pengguna. Backup manual juga tersedia pada Pengaturan.',
   },
   {
     q: 'Bagaimana cara memindahkan atau memulihkan data?',
-    a: 'Pilih Backup pada Pengaturan untuk membuat cadangan data. Simpan file cadangan, lalu pilih Restore pada HP tujuan untuk memulihkannya. Pemulihan mengganti data aplikasi yang ada dengan isi cadangan. Cadangkan dahulu data di HP tujuan jika masih ingin menyimpannya. Periksa kembali catatan setelah pemulihan selesai.',
+    a: 'Buka Pengaturan dan pilih Restore untuk memulihkan data dari file cadangan. Pilih file yang ingin dipakai, ikuti konfirmasi, lalu periksa catatan setelah pemulihan selesai.',
   },
   {
     q: 'Untuk apa pengaturan Wi-Fi pada struk?',
@@ -246,15 +247,11 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Bagaimana cara melihat kembali detail transaksi?',
-    a: 'Buka Riwayat transaksi, lalu pilih transaksi penjualan untuk memeriksa menu, jumlah, harga, subtotal, total, dan metode pembayaran yang tersimpan. Gunakan Bagikan Nota (webp) untuk membagikan gambar nota kepada pelanggan.',
-  },
-  {
-    q: 'Apakah WarungKu sudah memiliki fitur pengelolaan stok?',
-    a: 'Belum. Daftar menu mengatur nama, satuan, harga jual, dan status aktif. Pembelian bahan merupakan catatan pengeluaran, bukan pengelolaan jumlah stok atau inventaris.',
+    a: 'Buka Riwayat transaksi, lalu pilih transaksi penjualan untuk memeriksa menu, jumlah, harga, subtotal, total, dan metode pembayaran yang tersimpan. Gunakan Bagikan Nota untuk membagikan gambar nota kepada pelanggan.',
   },
   {
     q: 'Apakah WarungKu dapat menghitung keuntungan bersih?',
-    a: 'Belum secara lengkap. Dashboard dan laporan membantu meninjau penjualan serta pengeluaran yang dicatat. Total saldo bukan keuntungan bersih dan memiliki batas perhitungan yang dijelaskan pada ringkasan penjualan.',
+    a: 'Belum secara lengkap. Laporan menampilkan selisih kas, yaitu kas masuk dikurangi kas keluar. Angka ini belum memperhitungkan seluruh biaya produksi dan bukan keuntungan bersih. Total saldo pada dashboard juga bukan keuntungan bersih.',
   },
 ];
 
@@ -287,8 +284,8 @@ export const homeFeatures: HomeFeature[] = [
     num: '04',
     title: 'Laporan dan rekap keuangan',
     status: 'tersedia',
-    desc: 'Baca ringkasan harian dan bulanan di aplikasi. Simpan laporan harian, mingguan, bulanan, dan tahunan sebagai file Excel agar dapat diperiksa kembali.',
-    benefit: 'Catatan usaha dapat ditinjau sesuai rentang waktu dan diolah lebih lanjut.',
+    desc: 'Tinjau omzet harian, mingguan, atau bulanan, bandingkan penjualan dengan periode sebelumnya, dan lihat lima menu terlaris. Periksa kas masuk, kas keluar, serta selisih kas. Ekspor Excel tersedia hingga periode tahunan.',
+    benefit: 'Perubahan penjualan dan menu yang paling banyak terjual lebih mudah diperiksa.',
     vg: 'chart',
   },
 ];
@@ -418,14 +415,16 @@ export const features: Feature[] = [
     vg: 'chart',
     image: '/asset/Laporan.webp',
     imageWidth: 1080,
-    imageHeight: 1849,
+    imageHeight: 2292,
     problem:
-      'Laporan membantu pemilik warung meninjau penjualan dan pencatatan keuangan berdasarkan rentang waktu, lalu menyimpan laporannya agar dapat diperiksa kembali.',
+      'Laporan membantu meninjau omzet, perubahan penjualan, lima menu paling banyak terjual, serta uang masuk dan keluar pada periode yang dipilih.',
     steps: [
-      'Buka Laporan untuk membaca ringkasan harian atau bulanan di aplikasi.',
-      'Periksa catatan keuangan pada rentang waktu yang dipilih.',
+      'Buka Laporan, lalu pilih harian, mingguan, atau bulanan. Gunakan panah atau pilih tanggal acuan untuk mengubah periode. Mingguan dihitung dari Senin sampai Minggu.',
+      'Bandingkan omzet dengan periode sebelumnya. Untuk periode berjalan, pembanding dibatasi hingga hari dan jam yang setara; periksa kedua rentang waktu di layar.',
+      'Lihat lima menu terlaris berdasarkan jumlah unit terjual. Penjualan tanpa detail menu tetap masuk omzet, tetapi tidak masuk peringkat menu.',
+      'Periksa kas masuk, kas keluar, dan selisih kas. Saldo kas dan sisa piutang saat ini mencakup seluruh riwayat, terpisah dari periode laporan.',
       'Pilih laporan harian, mingguan, bulanan, atau tahunan, lalu simpan ke Excel.',
-      'Simpan file Excel agar laporan dapat diperiksa kembali atau diolah sesuai kebutuhan.',
+      'Ekspor memuat seluruh periode terpilih agar laporan mudah diperiksa kembali.',
     ],
   },
   {
@@ -559,12 +558,14 @@ export const guides: Guide[] = [
   {
     title: 'Membaca dan menyimpan laporan ke Excel',
     steps: [
-      'Buka Laporan dan baca ringkasan harian atau bulanan di aplikasi.',
+      'Buka Laporan, pilih harian, mingguan, atau bulanan, lalu tentukan tanggal acuan.',
+      'Periksa omzet, rentang perbandingan dengan periode sebelumnya, dan lima menu paling banyak terjual.',
+      'Baca ringkasan kas masuk, kas keluar, dan selisih kas. Angka saldo kas serta sisa piutang saat ini mencakup seluruh riwayat.',
       'Pilih laporan harian, mingguan, bulanan, atau tahunan yang ingin disimpan ke Excel.',
       'Periksa rentang waktu laporan sebelum menyimpannya ke Excel.',
       'Simpan file Excel agar laporan dapat diperiksa kembali atau diolah sesuai kebutuhan.',
     ],
-    note: 'Di aplikasi, Anda dapat melihat ringkasan harian dan bulanan. Laporan Excel tersedia untuk harian, mingguan, bulanan, dan tahunan. Tagihan pelanggan di Excel dihitung dari penjualan berutang dikurangi pembayaran selama rentang waktu yang dipilih. Angkanya bisa berbeda dari total tagihan yang belum dibayar pada ringkasan penjualan, yang dihitung dari seluruh catatan.',
+    note: 'Selisih kas bukan keuntungan bersih karena belum memperhitungkan seluruh biaya produksi. Mingguan dihitung dari Senin sampai Minggu. Periksa rentang waktu di layar dan file Excel sesuai periode yang dipilih.',
   },
   {
     title: 'Melihat dan membagikan riwayat transaksi',
@@ -593,7 +594,7 @@ export const guides: Guide[] = [
       'Untuk membuat cadangan manual, buka Pengaturan dan pilih Backup.',
       'Simpan file cadangan manual di lokasi yang dapat Anda akses kembali.',
     ],
-    note: 'Backup otomatis tersedia setelah login Google. Pastikan cadangan telah berhasil dibuat sebelum menghapus data aplikasi atau berganti HP.',
+    note: 'Cadangan otomatis tersimpan di Google Drive akun Google yang Anda gunakan. Backup manual juga dapat disimpan di lokasi pilihan Anda.',
   },
   {
     title: 'Memulihkan data dari cadangan',
@@ -700,7 +701,7 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
       {
         title: '1. Ruang lingkup layanan',
         paragraphs: [
-          `${appDefinition} Fitur mencakup daftar menu, riwayat transaksi, penyimpanan laporan ke Excel, pencadangan dan pemulihan data, serta pengaturan informasi Wi-Fi pada struk. Situs web ini bersifat informasional dan tidak menyediakan layanan kasir atau pencatatan berbasis web.`,
+          `${appDefinition} Fitur mencakup daftar menu, riwayat transaksi, penyimpanan laporan ke Excel, pencadangan dan pemulihan data, serta pengaturan informasi Wi-Fi pada struk.`,
         ],
       },
       {
@@ -721,7 +722,8 @@ export const legalContent: { privacy: LegalDocument; terms: LegalDocument } = {
       {
         title: '4. Laporan dan file Excel',
         paragraphs: [
-          'Tampilan laporan aplikasi menyediakan ringkasan harian dan bulanan. Laporan Excel tersedia untuk harian, mingguan, bulanan, dan tahunan. Anda dapat menyimpan file Excel untuk memeriksa laporan kembali.',
+          'Tampilan laporan aplikasi menyediakan omzet, perbandingan penjualan, lima menu terlaris, dan ringkasan kas untuk harian, mingguan, atau bulanan. Selisih kas bukan keuntungan bersih karena belum memperhitungkan seluruh biaya produksi. Saldo kas dan sisa piutang saat ini mencakup seluruh riwayat.',
+          'Laporan Excel tersedia untuk harian, mingguan, bulanan, dan tahunan serta memuat seluruh periode terpilih. Anda dapat menyimpan atau membagikan file laporan melalui pilihan yang tersedia.',
           'Tagihan pelanggan di laporan Excel dihitung dari penjualan berutang dikurangi pembayaran selama rentang waktu yang dipilih. Total tagihan yang belum dibayar pada ringkasan penjualan dihitung dari seluruh catatan.',
         ],
       },

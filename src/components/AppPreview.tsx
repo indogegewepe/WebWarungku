@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import {
   IconBattery3,
-  IconBuildingStore,
   IconCheck,
   IconFileSpreadsheet,
   IconReceipt2,
@@ -18,9 +16,9 @@ import {
   Stack,
   Text,
   ThemeIcon,
-  UnstyledButton,
 } from '@mantine/core';
 import { dashboardMetrics, formatRupiah } from '../data/content';
+import { HeroAppPreview } from './HeroAppPreview';
 import { Icon } from './WarungUI';
 
 // Illustrative financial entries only; these values are not connected to Android data.
@@ -71,12 +69,6 @@ const expenses = [
     amount: example.operatingExpenses,
     icon: 'i-coin',
   },
-];
-const screens = [
-  { value: 'dashboard', label: 'Ringkasan', icon: 'i-chart' },
-  { value: 'kasir', label: 'Kasir', icon: 'i-receipt' },
-  { value: 'pengeluaran', label: 'Pengeluaran', icon: 'i-coin' },
-  { value: 'utang', label: 'Utang-Piutang', icon: 'i-book' },
 ];
 
 function MenuRows() {
@@ -306,13 +298,21 @@ export function FeaturePreview({ kind }: { kind: string }) {
           </Badge>
         </Group>
         <Text size="xs" c="dimmed" mb="lg">
-          Rekap di layar: harian & bulanan
+          Rekap di layar: harian, mingguan & bulanan
         </Text>
         <Stack gap={12}>
           {[
-            { label: 'Penjualan hari ini', amount: example.salesToday },
-            { label: 'Pembelian bahan hari ini', amount: example.purchasesToday },
-            { label: 'Biaya menjalankan warung hari ini', amount: example.operatingExpenses },
+            { label: 'Omzet penjualan', amount: example.salesToday },
+            { label: 'Kas masuk', amount: example.cashSales + example.customerPayments },
+            { label: 'Kas keluar', amount: example.purchasesToday + example.operatingExpenses },
+            {
+              label: 'Selisih kas',
+              amount:
+                example.cashSales +
+                example.customerPayments -
+                example.purchasesToday -
+                example.operatingExpenses,
+            },
           ].map((item) => (
             <Group key={item.label} justify="space-between" wrap="nowrap">
               <Text size="xs" c="dimmed">
@@ -324,6 +324,10 @@ export function FeaturePreview({ kind }: { kind: string }) {
             </Group>
           ))}
         </Stack>
+        <Text size="xs" c="dimmed" mt="md">
+          Bandingkan omzet dan lihat lima menu terlaris di aplikasi. Selisih kas bukan keuntungan
+          bersih.
+        </Text>
         <Divider my="lg" />
         <Group gap={10}>
           <ThemeIcon variant="light" color="teal" size={36} radius="md">
@@ -380,41 +384,7 @@ export function FeaturePreview({ kind }: { kind: string }) {
   );
 }
 
-function PhoneScreen({ screen }: { screen: string }) {
-  if (screen !== 'dashboard') {
-    return (
-      <Box className={`phone-detail${screen === 'kasir' ? ' phone-detail-receipt' : ''}`}>
-        <Text size="xs" c="dimmed" mb={12}>
-          Warung Bu Sari
-        </Text>
-        <FeaturePreview
-          kind={screen === 'kasir' ? 'receipt' : screen === 'pengeluaran' ? 'expense' : 'debt'}
-        />
-      </Box>
-    );
-  }
-  return (
-    <Stack gap={10} className="phone-content">
-      <Group justify="space-between" gap="xs">
-        <Box>
-          <Text size="xs" c="dimmed">
-            Ringkasan penjualan
-          </Text>
-          <Text fw={800} size="sm">
-            Warung Bu Sari
-          </Text>
-        </Box>
-        <ThemeIcon radius="xl" size={30} variant="light">
-          <IconBuildingStore size={17} />
-        </ThemeIcon>
-      </Group>
-      <DashboardPreview phone />
-    </Stack>
-  );
-}
-
 export function HeroPhone() {
-  const [screen, setScreen] = useState('dashboard');
   return (
     <Stack align="center" gap={20}>
       <Box className="hero-preview-stage">
@@ -431,16 +401,7 @@ export function HeroPhone() {
                 <IconBattery3 size={15} />
               </Group>
             </Group>
-            <Box className="phone-scroll-area" aria-live="polite">
-              <PhoneScreen screen={screen} />
-            </Box>
-            <Group className="phone-nav" justify="space-around" aria-hidden="true">
-              {screens.map((item) => (
-                <Box key={item.value} c={screen === item.value ? 'warung.7' : 'gray.5'}>
-                  <Icon name={item.icon} size={19} />
-                </Box>
-              ))}
-            </Group>
+            <HeroAppPreview />
           </Box>
         </Box>
         <Paper className="floating-note note-top" withBorder p="sm" radius="md">
@@ -474,26 +435,9 @@ export function HeroPhone() {
           </Group>
         </Paper>
       </Box>
-      <Group
-        gap={7}
-        justify="center"
-        aria-label="Lihat contoh layar aplikasi"
-        className="screen-selector"
-      >
-        {screens.map((item) => (
-          <UnstyledButton
-            key={item.value}
-            onClick={() => setScreen(item.value)}
-            aria-pressed={screen === item.value}
-            className={`screen-choice${screen === item.value ? ' selected' : ''}`}
-          >
-            <Icon name={item.icon} size={15} />
-            <Text component="span" size="xs" fw={700}>
-              {item.label}
-            </Text>
-          </UnstyledButton>
-        ))}
-      </Group>
+      <Text size="sm" c="dimmed" ta="center">
+        Preview interaktif
+      </Text>
     </Stack>
   );
 }

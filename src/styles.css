@@ -260,7 +260,7 @@ a {
 }
 
 .phone-frame {
-  width: 274px;
+  width: min(100%, 320px);
   flex-shrink: 0;
   padding: 8px;
   border: 2px solid #4e3c30;
@@ -271,7 +271,7 @@ a {
 
 .phone-screen {
   position: relative;
-  height: 476px;
+  height: 580px;
   overflow: hidden;
   border-radius: 27px;
   background: #fffcf7;
@@ -655,6 +655,45 @@ a {
   color: #77716b;
 }
 
+.testimonial-feed-animated {
+  height: 480px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+.testimonial-feed-animated .testimonial-track {
+  animation: testimonial-scroll linear infinite;
+}
+
+.testimonial-feed-animated:hover .testimonial-track,
+.testimonial-feed-animated:focus-within .testimonial-track {
+  animation-play-state: paused;
+}
+
+.testimonial-group {
+  padding-block: 20px 12px;
+}
+
+@keyframes testimonial-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.testimonial {
+  margin: 0;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.testimonial-quote {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
 .final-section {
   padding: 80px 0;
 }
@@ -838,6 +877,16 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .testimonial-feed-animated {
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .testimonial-copy {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

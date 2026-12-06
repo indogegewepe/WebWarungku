@@ -1,6 +1,24 @@
 # Audit kesesuaian informasi Warungku
 
-Tanggal: 10 Oktober 2026.
+## Pembaruan laporan, 6 Desember 2026
+
+Bagian laporan diperiksa kembali pada source lokal `D:\Data\Project\WarungKu\AppWarungku`. Bukti terkini berada di `app/src/main/java/com/example/ui/screens/ReportsScreen.kt`, `ui/util/BusinessAnalytics.kt`, `ui/util/ReportPeriod.kt`, dan `data/repository/WarungRepository.kt` (tiga path terakhir relatif terhadap paket `com/example`). Catatan audit 10 Oktober di bawah adalah riwayat, bukan acuan kemampuan laporan terbaru.
+
+- Layar mendukung harian, mingguan (Senin sampai Minggu), dan bulanan, dengan tanggal acuan serta navigasi periode.
+- Omzet mencakup penjualan tunai dan berutang; pembayaran piutang menjadi kas masuk tanpa menambah omzet lagi.
+- Perbandingan memakai periode sebelumnya. Untuk periode berjalan, batas hari/jam disetarakan dan tanggal yang tidak tersedia pada bulan sebelumnya dibatasi hingga akhir bulan tersebut. Kedua rentang ditampilkan; persentase tidak ditampilkan bila omzet pembanding nol.
+- Lima menu terlaris diurutkan menurut jumlah unit terjual dari detail transaksi. Penjualan tanpa detail tetap masuk omzet, tetapi tidak masuk peringkat menu.
+- Kas masuk adalah penjualan tunai ditambah pembayaran piutang. Kas keluar adalah pembelian tunai, pembayaran pemasok, dan pengeluaran lain. Selisih kas bukan keuntungan bersih.
+- Saldo kas dan sisa piutang saat ini mencakup seluruh riwayat, terpisah dari periode laporan.
+- Pilihan ekspor pada layar laporan mencakup harian, mingguan, bulanan, dan tahunan. Excel memuat seluruh periode terpilih; periode berjalan di layar dibatasi hingga sekarang. Perbandingan dan peringkat menu belum menjadi bagian ekspor Excel.
+
+Informasi diselaraskan pada beranda, ilustrasi laporan, fitur, FAQ, panduan, syarat penggunaan, dan README. Screenshot laporan milik pengguna dipertahankan; metadata dimensinya disesuaikan menjadi 1080 × 2292. Pemeriksaan ini tidak mencakup menjalankan aplikasi Android atau memastikan perubahan sudah tersedia di Google Play.
+
+Testimonial beranda memakai draf fiktif atas permintaan pengguna. Pada instruksi berikutnya pengguna meminta label sementara dihapus untuk tampilan produksi, sehingga label tersebut dihapus (override R-18/R-36/R-38). Isi dikelola di `src/data/testimonials.ts`; tidak ada klaim sebagai ulasan Google Play.
+
+Keputusan visual mengikuti `docs/visual-guidelines.md`: ENERGY 1 / RHYTHM 2 / MOTION 2 untuk bagian testimonial setelah pengguna meminta guliran otomatis. Palet dan font lama dipakai agar identitas tetap konsisten; susunan judul di kiri dan kutipan bertumpuk di kanan membedakan cerita dari kartu fitur. Pada ponsel susunan menjadi satu kolom. Garis bawah memisahkan cerita, tanpa avatar atau rating. Gerakan vertikal memakai fade di kedua tepi untuk menandai isi yang berlanjut, berhenti saat hover/fokus/sentuh, dan dinonaktifkan untuk reduced motion. Tombol jeda terpisah dihapus mengikuti edit pengguna pada komponen.
+
+## Riwayat audit, 10 Oktober 2026
 
 Perubahan dilakukan pada website React di `D:\Data\Project\WebWarungku`. Daftar fitur pengguna menjadi kontrak perubahan, lalu diperiksa terhadap source Android saat ini di `D:\Data\Project\Warungku`. Pemeriksaan Android bersifat baca-saja; aplikasi Android tidak dikompilasi atau diuji pada perangkat dalam pekerjaan ini.
 

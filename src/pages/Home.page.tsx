@@ -19,6 +19,7 @@ import {
   Title,
 } from '@mantine/core';
 import { FeaturePreview, HeroPhone } from '../components/AppPreview';
+import { Testimonials } from '../components/Testimonials';
 import {
   DownloadButton,
   EditionInformation,
@@ -70,7 +71,7 @@ const steps = [
   {
     title: 'Baca laporan & cadangkan',
     description:
-      'Lihat ringkasan penjualan, simpan laporan ke Excel, lalu login Google untuk backup otomatis.',
+      'Periksa omzet, menu terlaris, dan selisih kas. Simpan laporan ke Excel, lalu login Google untuk backup otomatis.',
     icon: 'i-chart',
   },
 ];
@@ -81,9 +82,9 @@ const privacy = [
     description: 'Catatan usaha utama tersimpan di HP Anda. Kami tidak menyimpan catatan tersebut.',
   },
   {
-    icon: 'i-info',
-    title: 'Catatan tidak bisa dibuka di website',
-    description: 'Situs ini tidak menyediakan akses untuk membaca transaksi warung Anda dari jauh.',
+    icon: 'i-book',
+    title: 'Pilihan backup manual',
+    description: 'Anda juga dapat membuat file cadangan dan menyimpannya di tempat pilihan Anda.',
   },
   {
     icon: 'i-wifioff',
@@ -93,8 +94,7 @@ const privacy = [
   {
     icon: 'i-refresh',
     title: 'Backup otomatis',
-    description:
-      'Cukup login Google untuk menggunakan backup otomatis. Backup manual juga tersedia.',
+    description: 'Login Google untuk backup otomatis ke Google Drive Anda.',
   },
 ];
 
@@ -495,8 +495,8 @@ export function HomePage() {
                     tersimpan di perangkat Anda.
                   </List.Item>
                   <List.Item>
-                    Login Google untuk backup otomatis. File cadangan manual dan Excel dapat
-                    disimpan atau dibagikan melalui pilihan Anda.
+                    Login Google untuk backup otomatis ke Google Drive Anda. File cadangan manual
+                    dan Excel dapat disimpan atau dibagikan melalui pilihan Anda.
                   </List.Item>
                   <List.Item>
                     Informasi Wi-Fi pada struk hanya ditampilkan jika Anda mengaktifkan opsinya.
@@ -516,6 +516,8 @@ export function HomePage() {
           </Grid>
         </Container>
       </section>
+
+      <Testimonials />
 
       <section className="section section-white">
         <Container size="lg">
